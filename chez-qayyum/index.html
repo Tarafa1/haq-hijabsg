@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chez Qayyum | Masak Apa?</title>
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="theme-color" content="#568EA6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chez Qayyum">
+<style>
+:root{--green:#2B3A26;--ink:#22301D;--cream:#FFF8EA;--sand:#E7E2D3;--wine:#6D3B47;--gold:#F2B632;--leaf:#BFD3AE}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+#app{max-width:540px;margin:0 auto;padding-bottom:230px;min-height:100vh}
+p,h1,h2,h3{margin:0;overflow-wrap:break-word}
+@font-face{font-family:Tajuk;src:local("Impact");font-weight:700}
+h1,.hd{font-family:Tajuk,sans-serif-condensed,sans-serif;font-weight:700;font-size:2rem;line-height:1.15;letter-spacing:.5px}
+h1:focus{outline:none}
+h2{font-size:1.2rem;line-height:1.3}
+.c{text-align:center}.b{font-weight:700}.l{font-size:1.25rem;font-weight:700}
+button,.file{font:inherit;font-weight:700;color:var(--ink);background:#FFF;border:2px solid var(--green);border-radius:14px;min-height:60px;padding:8px 12px;cursor:pointer;line-height:1.25;width:100%;display:block;text-align:center}
+button:focus-visible,input:focus-visible,.file:focus-within{outline:4px solid #C96F0E;outline-offset:2px}
+button:active{transform:scale(.98)}
+.go{background:var(--wine);border-color:var(--wine);color:#FFF;min-height:76px;font-size:1.2rem}
+.on{background:var(--green);color:#FFF}
+.top{background:var(--green);color:var(--cream);padding:14px;display:flex;flex-direction:column;gap:10px;text-align:center;border-radius:0 0 24px 24px}
+.bar{display:flex;gap:8px;justify-content:space-between}.bar button{width:auto}
+.bd{padding:14px;display:flex;flex-direction:column;gap:12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.st{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;gap:8px;align-items:center;text-align:center}
+.st button{font-size:1.7rem;min-height:72px;padding:0}.st p{font-size:1.6rem;font-weight:700}
+.card{background:#FFF;border:2px solid var(--green);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ok,.bad,.info{border-radius:12px;padding:10px;font-weight:700;text-align:center}
+.ok{background:#DCE8D2}.bad{background:#F6D5D0;color:#7A1512}.info{background:#FBE9BE}
+.rw{display:flex;align-items:center;gap:12px;text-align:left;min-height:72px}
+.rw>.g{flex:1 1 60%;min-width:0}.rw>.g~span{text-align:right}.rw small{display:block;font-weight:400;font-size:1rem}
+.rw.dn{background:var(--sand)}.rw.now{background:var(--gold)}
+.bx{width:34px;height:34px;flex:none;border:3px solid var(--green);border-radius:8px;display:flex;align-items:center;justify-content:center;background:#FFF;color:#FFF}
+[aria-pressed=true]>.bx{background:var(--green)}
+.dy{flex:none;width:3rem;text-align:center;font-weight:400}.dy b{display:block;font-size:1.3rem;line-height:1.1}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal button{min-height:54px;padding:0;border-radius:8px}
+.cal button i{display:block;font-style:normal;font-size:.75rem;line-height:1;height:.8rem}
+.cal .pl{background:var(--leaf)}.cal .td{border-width:4px;border-color:#C96F0E}.cal .se{background:var(--green);color:#FFF}
+.cal button:disabled{background:transparent;border-color:transparent;color:#5F6659;cursor:default}
+.tr{position:relative;width:270px;height:270px;margin:0 auto;border-radius:50%;background:#7A4A2B;border:8px solid #A66F45}
+.pt{position:absolute;transform:translate(-50%,-50%);transition:left .6s,top .6s,width .6s,opacity .4s}
+.dots{display:flex;gap:5px}.dots i{flex:1;height:10px;border-radius:5px;border:2px solid var(--gold)}.dots .f{background:var(--gold)}
+input[type=text],input[type=tel]{font:inherit;font-size:1.15rem;font-weight:700;width:100%;min-height:64px;border:2px solid var(--green);border-radius:14px;padding:8px 14px;background:#FFF;color:var(--ink)}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--cream);border-top:2px solid var(--green);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav>div{max-width:540px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+nav button{border:0;border-radius:0;background:none;min-height:88px;padding:6px 2px;font-size:20px}
+nav button.on{background:var(--green)}nav svg{display:block;margin:0 auto 2px}
+#msg{position:fixed;left:0;right:0;bottom:calc(96px + env(safe-area-inset-bottom));z-index:6;pointer-events:none}
+#msg.low{bottom:12px}
+#msg>div{pointer-events:auto;max-width:516px;margin:0 auto;width:calc(100% - 24px);background:var(--ink);color:#FFF;border:3px solid var(--gold);border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-weight:700}
+#msg p{flex:1}#msg button{width:auto;background:var(--gold);border-color:var(--gold)}
+dialog{border:4px solid var(--green);border-radius:20px;background:var(--cream);color:var(--ink);width:calc(100% - 24px);max-width:480px;padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.6)}dialog form,dialog>div{display:flex;flex-direction:column;gap:12px}
+@media (prefers-reduced-motion:reduce){.pt{transition:none}}
+
+/* ===== Booking-app style: white page, picture cards, search pill, sticky price bar ===== */
+:root{--cream:#FFF;--ink:#222;--sand:#F3F1EC;--line:#DDD;--soft:#5E5E5E;--sh:0 2px 10px rgba(0,0,0,.14)}
+h1,h2,.hd{font-family:inherit;font-weight:700;letter-spacing:-.2px}
+h1{font-size:1.65rem;line-height:1.2;text-wrap:balance}h2{font-size:1.25rem}
+.brand{font-family:Tajuk,sans-serif-condensed,sans-serif;font-weight:700;font-size:min(1.5rem,7.4vw);line-height:1.1;color:var(--wine)}
+.top{background:none;color:var(--ink);text-align:left;border-radius:0;padding:12px 18px 0;gap:12px}
+.bd{padding:16px 18px;gap:14px}.c,.ok,.bad,.info{text-align:left}
+.bar{align-items:stretch;gap:10px}.bar .back{margin-left:auto}
+button,.file{border:1px solid #8C8C8C;border-radius:14px}
+.go{border-color:var(--wine);border-radius:14px}.on{background:var(--ink);border-color:var(--ink)}
+.ham{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:76px!important;flex:none;min-height:68px;padding:4px;font-size:20px;line-height:1.1;border-radius:18px;box-shadow:var(--sh);border-color:var(--line)}
+.pill{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;border-radius:34px;border-color:var(--line);box-shadow:var(--sh);padding:6px 16px;min-height:68px}
+.pill svg{flex:none}.pill span{min-width:0;overflow-wrap:anywhere;line-height:1.2}.pill small{display:block;font-weight:400;font-size:20px;color:var(--soft)}
+.strip{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);margin:0 -18px;padding:0 18px;scrollbar-width:thin}
+.strip button{flex:none;width:auto;min-width:92px;max-width:150px;border:0;border-bottom:4px solid transparent;border-radius:0;background:none;padding:6px 8px;font-size:20px;font-weight:400;color:var(--soft)}
+.strip button svg{display:block;width:58px!important;margin:0 auto}.strip .sel{border-color:var(--ink);color:var(--ink);font-weight:700}
+.li{position:relative;margin-bottom:12px}
+.li .lb{border:0;padding:0;background:none;text-align:left;border-radius:18px;font-weight:400}
+.ph{display:block;position:relative;background:#EFE7D6;border-radius:18px;padding:14px 10px;margin-bottom:10px}
+.lb>span:not(.ph){display:block;overflow-wrap:anywhere}.lb .tt{font-weight:700;font-size:1.15rem}.lb .ds{color:var(--soft)}
+.bdg{position:absolute;left:12px;top:12px;background:#FFF;border-radius:20px;padding:4px 14px;font-weight:700;box-shadow:var(--sh);font-size:20px}
+.hrt{position:absolute;right:8px;top:8px;width:60px;min-height:60px;padding:0;border:0;border-radius:50%;background:#FFF;box-shadow:var(--sh);display:flex;align-items:center;justify-content:center}
+.hrt svg{fill:rgba(255,255,255,.9);stroke:var(--ink)}.hrt[aria-pressed=true] svg{fill:var(--wine);stroke:var(--wine)}
+.now1{border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:14px;display:flex;flex-direction:column;gap:10px}
+.now1 .ph{margin:0;padding:8px}.now1 h1{font-size:1.5rem}
+.card{border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+.sec{border-top:1px solid var(--line);padding-top:18px;margin-top:6px;display:flex;flex-direction:column;gap:12px}
+.fact{display:flex;gap:6px 14px;flex-wrap:wrap;color:var(--soft)}
+.art{background:#EFE7D6;border-radius:18px;padding:12px}
+.ok,.bad,.info{border-radius:14px;padding:12px 14px}
+.rw{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 0;min-height:76px}.rw+.rw{margin-top:-14px}
+.rw.dn{background:none;color:var(--soft)}.rw.now{background:#FFF3D1;border:2px solid var(--gold);border-radius:16px;padding:12px 10px;margin-left:-10px;margin-right:-10px;width:calc(100% + 20px)}
+.rw>.g{overflow-wrap:anywhere}.rw>span:last-child:not(.g){text-align:right}.file{display:flex;align-items:center;justify-content:center}
+.rw[data-a=day]::after,.rw[data-a=price]::after,.rw[data-a=dish]::after,.rw[data-a=mg]::after,.rw[data-a=dr]::after{content:"›";font-size:1.7rem;line-height:1;flex:none}
+.dy b{font-size:1.5rem;line-height:1}
+.pull{font-weight:700;font-size:2.2rem;line-height:1}.cost{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.step{font-size:1.4rem;font-weight:700;line-height:1.35}.deck{color:var(--soft)}
+.dots .f{background:var(--wine)}.dots i{border-color:var(--wine);height:8px}
+.st button{border-radius:50%;width:72px}
+.cal button{border:0;border-radius:50%;aspect-ratio:1;min-height:0;background:none}.cal .pl{background:#E3ECDA}.cal .td{border:3px solid var(--wine)}.cal .se{background:var(--ink);color:#FFF}
+.ls{margin:0;padding:0;list-style:none}.ls li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.ls li span:last-child{text-align:right;font-weight:700}
+ol.ls li{justify-content:flex-start}ol.ls li b{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--wine);color:#FFF;display:flex;align-items:center;justify-content:center}
+.book{position:fixed;left:0;right:0;bottom:0;background:#FFF;border-top:1px solid var(--line);z-index:5;padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+.book>div{max-width:504px;margin:0 auto;display:flex;align-items:center;gap:12px}.book p{flex:1;min-width:0;line-height:1.25}.book button{width:auto;flex:none;padding:8px 24px;min-height:70px}
+nav{border-top:1px solid var(--line)}nav button{color:var(--soft);font-weight:400;border-top:5px solid transparent}nav button.on{background:none;color:var(--wine);border-top-color:var(--wine);font-weight:700}
+#msg.low{bottom:112px}#msg>div{border-radius:16px;border:0}#msg button{color:#222}
+dialog{border:0;border-radius:24px 24px 0 0;margin:auto auto 0;width:100%;max-width:540px;max-height:90vh;padding:20px 18px}
+dialog.drawer{margin:0 auto 0 0;height:100vh;height:100dvh;max-height:none;width:min(92vw,440px);border-radius:0 24px 24px 0;padding:0}
+.drawer .in{min-height:100%;gap:14px;padding:18px 18px 0}.drawer .rw{min-height:70px}.drawer .rw+.rw{margin-top:-14px}
+.drawer .end{position:sticky;bottom:0;background:#FFF;padding:12px 0 18px;margin-top:auto}
+dialog .gs{gap:10px}
+
+/* ===== Chez Qayyum colours: coral #F18C8E, blue #568EA6. Words: dark turquoise and dark burgundy. ===== */
+:root{--coral:#F18C8E;--blue:#568EA6;--wine:#5C1228;--deep:#3F0B1A;--ink:#0B4650;--green:#568EA6;--gold:#F18C8E;--soft:#2F5F6A;--line:#C5D9E1;--pink:#FDECEC;--sky:#E6F0F4;--sand:#E6F0F4;--sh:0 2px 10px rgba(11,70,80,.16)}
+h1,h2,.hd,.tt,.l,.pull,.step{color:var(--wine)}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.7rem;color:var(--wine)}.brand img{height:52px;width:auto;max-width:110px;object-fit:contain}
+button,.file{border-color:var(--blue)}button:focus-visible,input:focus-visible,.file:focus-within{outline-color:var(--wine)}
+.go{background:var(--coral);border:2px solid var(--wine);color:var(--wine)}
+.on{background:var(--blue);border-color:var(--deep);color:var(--deep)}
+.ok{background:var(--sky)}.info{background:var(--pink)}.bad{background:var(--coral);color:var(--deep)}.info,.info p{color:var(--wine)}
+.ph,.art{background:var(--sky)}.bdg{color:var(--wine)}.ham,.pill{border-color:var(--blue)}
+.hrt svg{stroke:var(--wine)}.hrt[aria-pressed=true] svg{fill:var(--coral);stroke:var(--wine)}
+.strip .sel{border-color:var(--coral);color:var(--wine)}section[data-g]{display:flex;flex-direction:column;gap:12px}
+.rw.now{background:var(--pink);border-color:var(--coral)}.bx{border-color:var(--blue)}[aria-pressed=true]>.bx{background:var(--ink);border-color:var(--ink)}
+ol.ls li b{background:var(--coral);color:var(--wine)}.dots .f{background:var(--coral)}.dots i{border-color:var(--wine)}
+nav button{color:var(--ink);min-height:84px;padding:8px 2px}nav svg{margin:0 auto}nav button.on{background:var(--pink);color:var(--wine);border-top-color:var(--coral)}
+#msg>div{background:var(--ink)}#msg button{background:var(--coral);border-color:var(--coral);color:var(--deep)}
+dialog .end{position:sticky;bottom:-20px;background:#FFF;padding:12px 0 20px;margin-bottom:-20px}.drawer .end{bottom:0;margin-bottom:0}dialog .rw+.rw{margin-top:0}.drawer .rw+.rw{margin-top:-14px}
+.dice{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--sky);color:var(--wine)}
+.nx{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nx button{min-height:76px;margin:0;width:100%;padding-left:8px;padding-right:8px;text-align:center;justify-content:center}
+.nx .bk{background:#F9CFCF;border-color:#D98A8A;color:var(--deep)}
+.nx .nxt{background:#CBE8CF;border-color:#7DB488;color:var(--deep)}
+/* Wall calendar: month in the middle on top, arrows at its sides */
+.calb{border:2px solid var(--blue);border-radius:18px;overflow:hidden;background:#FFF;touch-action:pan-y}
+.calh{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;gap:6px;background:var(--blue);padding:8px;text-align:center}
+.calh p{font-size:1.35rem;font-weight:700;line-height:1.15;color:var(--deep)}
+.calh button{min-height:60px;padding:0;border:0;border-radius:50%;width:60px;margin:0 auto;background:#FFF;color:var(--wine);display:flex;align-items:center;justify-content:center}
+.calb .cal{gap:1px;background:var(--line)}.calb .wk{background:var(--pink);border-bottom:1px solid var(--line)}.wk b{padding:8px 0;font-size:.9rem;color:var(--wine)}
+.calb .cal span{background:#FFF}.calb .cal button{border:0;border-radius:0;aspect-ratio:auto;min-height:58px;background:#FFF;font-size:1.1rem}
+.calb .cal button i{height:1rem;font-size:.8rem;color:var(--wine)}.calb .cal button:disabled{background:#F4F8FA;color:#50707A;font-weight:400}.calb .cal .pl{background:var(--sky)}.calb .cal .se{background:var(--coral);color:var(--deep)}
+.calb .cal .td{box-shadow:inset 0 0 0 4px var(--wine)}
+.card .calb{margin:0 -10px}@media(max-width:350px){.wk b{font-size:16px}}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px}.leg i{font-style:normal;color:var(--wine);font-weight:700}.leg .q{display:inline-block;width:20px;height:20px;border:4px solid var(--wine);vertical-align:-3px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="msg" aria-live="polite"></div>
+<nav id="nav"></nav>
+<dialog id="dlg"></dialog>
+<script>
+"use strict";
+/* ===== 1. INGREDIENTS =====
+   u: g | ml | n (pieces). base: amount the price is for. pc: grams per piece, for display.
+   p + ref: SingStat average retail price. p + ss: Sheng Siong online price, 30 Dec 2026. No p = no price found, so the app never guesses one.
+   sec: meat | veg | shop. wk: does not keep for a month. */
+const ING={
+ ayam:{bm:"Ayam",en:"Chicken",u:"g",base:1000,p:8.55,ref:"2026-10",sec:"meat",main:1},
+ ikan:{bm:"Ikan siakap",en:"Sea bass (siakap)",u:"g",base:1000,p:12.61,ref:"2026-10",sec:"meat",main:1,al:["seafood"]},
+ daging:{bm:"Daging lembu",en:"Beef",u:"g",base:1000,p:17.8,ss:1,sec:"meat",main:1},
+ telur:{bm:"Telur",en:"Eggs",u:"n",base:10,p:3.25,ref:"2026-08",sec:"shop",al:["egg"]},
+ beras:{bm:"Beras",en:"Rice",u:"g",base:5000,p:14.81,ref:"2026-10",sec:"shop"},
+ mee:{bm:"Mee kuning",en:"Yellow noodles",u:"g",base:1000,p:2.95,ss:1,sec:"shop",wk:1,al:["wheat","egg"]},
+ bilis:{bm:"Ikan bilis",en:"Dried anchovies",u:"g",base:1000,p:19.2,ss:1,sec:"shop",al:["seafood"]},
+ santan:{bm:"Santan",en:"Coconut milk",u:"ml",base:200,p:1.3,ss:1,sec:"shop"},
+ kentang:{bm:"Kentang",en:"Potatoes",u:"g",base:1000,p:3.16,ref:"2026-08",sec:"veg",pc:100},
+ tomato:{bm:"Tomato",en:"Tomatoes",u:"g",base:1000,p:3.41,ref:"2026-08",sec:"veg",pc:100,wk:1},
+ sawi:{bm:"Sawi",en:"Chye sim",u:"g",base:1000,p:4.43,ref:"2026-08",sec:"veg",wk:1},
+ timun:{bm:"Timun",en:"Cucumber",u:"g",base:1000,p:2.53,ss:1,sec:"veg",pc:200,wk:1},
+ bmerah:{bm:"Bawang merah",en:"Shallots",u:"g",base:1000,p:11.12,ss:1,sec:"veg",pc:10},
+ bbesar:{bm:"Bawang besar",en:"Onions",u:"g",base:1000,p:2.5,ss:1,sec:"veg",pc:100},
+ bputih:{bm:"Bawang putih",en:"Garlic",u:"g",base:1000,p:5.7,ss:1,sec:"veg",pc:5,clove:1},
+ halia:{bm:"Halia",en:"Ginger",u:"g",base:1000,p:4.9,ss:1,sec:"veg"}
+};
+/* Sauces and spices: checked at home, not priced. */
+const PAN={
+ garam:{bm:"Garam",en:"Salt"},gula:{bm:"Gula",en:"Sugar"},minyak:{bm:"Minyak masak",en:"Cooking oil"},
+ kunyit:{bm:"Serbuk kunyit",en:"Turmeric powder"},cili:{bm:"Cili kisar",en:"Chilli paste"},
+ stomato:{bm:"Sos tomato",en:"Tomato sauce"},kari:{bm:"Rempah kari",en:"Curry powder"},
+ sup:{bm:"Rempah sup",en:"Soup spice"},soto:{bm:"Rempah soto",en:"Soto spice"},
+ lada:{bm:"Serbuk lada",en:"Pepper"},asam:{bm:"Asam jawa",en:"Tamarind"},
+ kicap:{bm:"Kicap manis",en:"Sweet soy sauce",al:["soy","wheat"]},belacan:{bm:"Belacan",en:"Shrimp paste",al:["seafood"]}
+};
+const ALG={seafood:["Makanan laut","Seafood"],egg:["Telur","Egg"],peanut:["Kacang tanah","Peanut"],dairy:["Susu","Dairy"],soy:["Soya","Soy"],wheat:["Gandum","Wheat"],sesame:["Bijan","Sesame"]};
+/* ===== 2. DISHES. Amounts are for 2 people. pan: [item, amount, tsp|tbsp|taste].
+   Step: [bm, en, picture, minutes]. {c1} = cups of water for 2 people. */
+const RICE=["Masak nasi dulu. Basuh beras, masukkan air dan hidupkan periuk nasi.","Cook the rice first. Wash the rice, add water and switch on the rice cooker.","rice"];
+const DISH=[
+{id:1,n:"Ayam Masak Merah",en:"Chicken in red tomato sauce",art:["chunk","#F2B632","#C93A1E","#E39A4C","#B86A28"],
+ ing:{ayam:500,bmerah:50,bputih:10,tomato:100,beras:150},pan:[["cili",2,"tbsp"],["stomato",3,"tbsp"],["kunyit",1,"tsp"],["gula",1,"tsp"],["minyak",3,"tbsp"],["garam",0,"taste"]],
+ st:[RICE,["Gaul ayam dengan kunyit dan sedikit garam.","Mix the chicken with turmeric and a little salt.","bowl"],
+ ["Panaskan minyak, api sederhana. Goreng ayam sampai kuning. Angkat.","Heat the oil on medium. Fry the chicken until golden. Take it out.","pan"],
+ ["Hiris bawang merah dan bawang putih. Tumis sampai wangi.","Slice the shallots and garlic. Fry until they smell good.","onion"],
+ ["Masukkan cili kisar. Kacau sampai minyak naik.","Add the chilli paste. Stir until the oil rises.","red"],
+ ["Masukkan ayam, tomato, sos tomato, gula dan {c0.5} air. Tutup dan masak.","Add the chicken, tomato, tomato sauce, sugar and {c0.5} of water. Cover and cook.","pot",25]]},
+{id:2,n:"Kari Ayam",en:"Chicken curry",art:["chunk","#8DB36B","#D98A1F","#E8B45A","#A9661B"],
+ ing:{ayam:500,kentang:200,bmerah:50,bputih:10,halia:10,santan:100,beras:150},pan:[["kari",3,"tbsp"],["minyak",2,"tbsp"],["garam",0,"taste"]],
+ st:[RICE,["Kisar atau tumbuk bawang merah, bawang putih dan halia.","Blend or pound the shallots, garlic and ginger.","bowl"],
+ ["Panaskan minyak, api sederhana. Tumis bahan kisar sampai wangi.","Heat the oil on medium. Fry the blended mix until it smells good.","onion"],
+ ["Bancuh rempah kari dengan sedikit air. Masukkan dan kacau sampai minyak naik.","Mix the curry powder with a little water. Add it and stir until the oil rises.","red"],
+ ["Masukkan ayam, kentang dan {c1} air. Tutup dan masak.","Add the chicken, potatoes and {c1} of water. Cover and cook.","pot",25],
+ ["Masukkan santan dan garam. Kacau perlahan dengan api kecil.","Add the coconut milk and salt. Stir gently on low heat.","red",5]]},
+{id:3,n:"Sup Ayam Halia",en:"Ginger chicken soup",art:["chunk","#8DB36B","#F0CF7A","#F8E8C4","#D3B274"],soft:1,
+ ing:{ayam:500,halia:30,bputih:15,bbesar:100,kentang:100,beras:150},pan:[["lada",.5,"tsp"],["garam",0,"taste"]],
+ st:[RICE,["Hiris halia dan bawang besar. Ketuk bawang putih. Potong kentang.","Slice the ginger and onion. Crush the garlic. Cut the potatoes.","bowl"],
+ ["Didihkan {c4} air dalam periuk.","Boil {c4} of water in a pot.","pot"],
+ ["Masukkan ayam, halia, bawang besar dan bawang putih. Tutup, api kecil.","Add the chicken, ginger, onion and garlic. Cover, low heat.","pot",20],
+ ["Masukkan kentang, garam dan lada. Tutup dan masak sampai kentang lembut.","Add the potatoes, salt and pepper. Cover and cook until the potatoes are soft.","pot",15]]},
+{id:4,n:"Nasi Ayam",en:"Chicken rice",art:["rice","#E58A3A","#F6E7B8","#E7B66B","#B47A2E"],
+ ing:{ayam:500,beras:150,halia:20,bputih:20,timun:200},pan:[["kicap",2,"tbsp"],["minyak",1,"tbsp"],["garam",0,"taste"]],
+ st:[["Didihkan {c4} air dengan separuh halia dan sedikit garam.","Boil {c4} of water with half the ginger and a little salt.","pot"],
+ ["Masukkan ayam. Tutup dan masak dengan api kecil.","Add the chicken. Cover and cook on low heat.","pot",30],
+ ["Angkat ayam. Simpan air rebusan.","Take out the chicken. Keep the stock.","bowl"],
+ ["Tumis bawang putih dan baki halia. Masukkan beras yang sudah dibasuh dan kacau.","Fry the garlic and the rest of the ginger. Add the washed rice and stir.","onion"],
+ ["Pindahkan beras ke periuk nasi. Masak dengan {c1} air rebusan ayam.","Move the rice to the rice cooker. Cook it with {c1} of the chicken stock.","rice"],
+ ["Potong ayam dan timun. Tuang kicap atas ayam.","Cut the chicken and cucumber. Pour the soy sauce over the chicken.","plate"]]},
+{id:5,n:"Asam Pedas Ikan",en:"Spicy sour fish",art:["fish","#F2B632","#C7431F","#B7C4C8","#78898F"],
+ ing:{ikan:400,bmerah:50,bputih:10,halia:10,tomato:100,beras:150},pan:[["cili",2,"tbsp"],["asam",1,"tbsp"],["gula",1,"tsp"],["minyak",2,"tbsp"],["garam",0,"taste"]],
+ st:[RICE,["Kisar atau tumbuk bawang merah, bawang putih dan halia.","Blend or pound the shallots, garlic and ginger.","bowl"],
+ ["Panaskan minyak, api sederhana. Tumis bahan kisar sampai wangi.","Heat the oil on medium. Fry the blended mix until it smells good.","onion"],
+ ["Masukkan cili kisar. Kacau sampai minyak naik.","Add the chilli paste. Stir until the oil rises.","red"],
+ ["Bancuh asam jawa dengan {c2} air dan tapis. Masukkan dan biar mendidih.","Mix the tamarind with {c2} of water and strain it. Add it and let it boil.","pot"],
+ ["Masukkan ikan, tomato, gula dan garam. Masak dengan api kecil.","Add the fish, tomato, sugar and salt. Cook on low heat.","pot",12]]},
+{id:6,n:"Ikan Masak Kicap",en:"Fish in sweet soy sauce",art:["fish","#E58A3A","#4A2716","#B7C4C8","#78898F"],
+ ing:{ikan:400,bbesar:100,bputih:10,halia:10,beras:150},pan:[["kicap",3,"tbsp"],["kunyit",1,"tsp"],["minyak",3,"tbsp"],["garam",0,"taste"]],
+ st:[RICE,["Lap ikan sampai kering. Sapu kunyit dan garam.","Pat the fish dry. Rub with turmeric and salt.","bowl"],
+ ["Panaskan minyak, api sederhana. Goreng ikan sampai masak. Angkat.","Heat the oil on medium. Fry the fish until cooked. Take it out.","pan"],
+ ["Tinggalkan sedikit minyak. Tumis bawang besar, bawang putih dan halia.","Leave a little oil. Fry the onion, garlic and ginger.","onion"],
+ ["Masukkan kicap dan {c0.5} air. Biar mendidih.","Add the soy sauce and {c0.5} of water. Let it boil.","red"],
+ ["Masukkan ikan. Masak perlahan sampai kuah pekat.","Add the fish. Cook gently until the sauce is thick.","pan",5]]},
+{id:7,n:"Daging Masak Halia",en:"Ginger beef",art:["chunk","#8DB36B","#8A5A2E","#6B3A20","#43210F"],
+ ing:{daging:300,halia:40,bbesar:100,bputih:10,beras:150},pan:[["kicap",1,"tbsp"],["lada",.5,"tsp"],["minyak",2,"tbsp"],["garam",0,"taste"]],
+ st:[RICE,["Hiris daging nipis-nipis. Gaul dengan kicap dan lada.","Slice the beef thinly. Mix with the soy sauce and pepper.","bowl"],
+ ["Panaskan minyak, api sederhana. Tumis halia dan bawang putih sampai wangi.","Heat the oil on medium. Fry the ginger and garlic until they smell good.","onion"],
+ ["Masukkan daging. Kacau sampai tiada lagi warna merah.","Add the beef. Stir until no red is left.","pan"],
+ ["Masukkan bawang besar, garam dan {c0.5} air. Tutup dan masak sampai daging lembut.","Add the onion, salt and {c0.5} of water. Cover and cook until the beef is tender.","pot",20]]},
+{id:8,n:"Sup Daging",en:"Beef soup",art:["chunk","#E58A3A","#C98B3C","#7B4526","#532B14"],soft:1,
+ ing:{daging:300,kentang:200,bbesar:100,bputih:10,halia:10,tomato:100,beras:150},pan:[["sup",1,"tbsp"],["minyak",1,"tbsp"],["garam",0,"taste"]],
+ st:[RICE,["Potong daging kecil-kecil. Potong kentang dan tomato.","Cut the beef into small pieces. Cut the potatoes and tomato.","bowl"],
+ ["Panaskan minyak dalam periuk. Tumis bawang besar, bawang putih dan halia.","Heat the oil in a pot. Fry the onion, garlic and ginger.","onion"],
+ ["Masukkan daging, rempah sup dan {c5} air. Tutup dan masak dengan api kecil.","Add the beef, soup spice and {c5} of water. Cover and cook on low heat.","pot",60],
+ ["Masukkan kentang, tomato dan garam. Masak sampai kentang dan daging lembut.","Add the potatoes, tomato and salt. Cook until the potatoes and beef are soft.","pot",20]]},
+{id:9,n:"Nasi Goreng Kampung",en:"Village-style fried rice",art:["rice","#C96F0E","#D9A24A","#F6D354","#FFFFFF"],
+ ing:{beras:150,telur:2,bilis:30,bmerah:50,bputih:10,sawi:100},pan:[["cili",1,"tbsp"],["belacan",1,"tsp"],["minyak",3,"tbsp"],["garam",0,"taste"]],
+ st:[["Guna nasi sejuk dari peti sejuk. Kalau tiada, masak nasi dan biar sejuk sekejap.","Use cold rice from the fridge. If there is none, cook rice and let it cool briefly.","rice"],
+ ["Tumbuk bawang merah, bawang putih, cili dan belacan.","Pound the shallots, garlic, chilli and shrimp paste.","bowl"],
+ ["Panaskan minyak, api sederhana. Goreng ikan bilis sampai garing. Angkat.","Heat the oil on medium. Fry the anchovies until crisp. Take them out.","pan"],
+ ["Tumis bahan tumbuk sampai wangi.","Fry the pounded mix until it smells good.","red"],
+ ["Masukkan telur dan kacau sampai masak. Masukkan sawi.","Add the eggs and stir until cooked. Add the greens.","pan"],
+ ["Masukkan nasi, ikan bilis dan garam. Kacau sampai nasi panas betul.","Add the rice, anchovies and salt. Stir until the rice is very hot.","rice"]]},
+{id:10,n:"Mee Soto Ayam",en:"Chicken soto noodles",art:["noodle","#8DB36B","#E3B23C","#F4DE8E","#C9962B"],
+ ing:{mee:300,ayam:300,telur:2,bmerah:30,bputih:10,halia:10},pan:[["soto",2,"tbsp"],["minyak",1,"tbsp"],["garam",0,"taste"]],
+ st:[["Rebus telur sampai keras. Kupas kulitnya.","Boil the eggs until hard. Peel them.","pot",10],
+ ["Hiris bawang merah, bawang putih dan halia. Tumis dalam periuk sampai wangi.","Slice the shallots, garlic and ginger. Fry them in a pot until they smell good.","onion"],
+ ["Masukkan rempah soto dan kacau. Masukkan ayam dan {c5} air. Tutup, api kecil.","Add the soto spice and stir. Add the chicken and {c5} of water. Cover, low heat.","pot",30],
+ ["Angkat ayam dan carik kecil-kecil. Rasa kuah dan tambah garam.","Take out the chicken and shred it. Taste the soup and add salt.","bowl"],
+ ["Celur mee dalam air mendidih sekejap. Toskan.","Dip the noodles in boiling water briefly. Drain.","pot"],
+ ["Letak mee dalam mangkuk. Tambah ayam dan telur. Tuang kuah panas.","Put the noodles in a bowl. Add chicken and egg. Pour in the hot soup.","plate"]]}
+];
+/* ===== 2b. MORE INGREDIENTS =====
+   id|malay|english|unit|amount the price is for|price|source|section|role|allergens|w = does not keep a month|grams per piece
+   source: s = Sheng Siong online, 30 Dec 2026 (normal price). A month = SingStat average. Empty = no price found.
+   role: m main, a aromatics, v vegetables, l coconut milk or milk, y marinade, n noodles, k fried first, h herbs added last, j juice, b bread, c coating */
+`kambing|Daging kambing|Mutton|g|500|11.09|s|meat|m
+ekor|Ekor lembu|Oxtail|g|250|8.90|s|meat|m
+rusuk|Rusuk lembu|Beef short ribs|g|300|7.95|s|meat|m
+tulang|Tulang lembu|Beef soup bones|g|1000|||meat|m
+tetel|Tetel lembu|Beef tendon|g|1000|||meat|m
+cincang|Daging cincang|Minced beef|g|500|6.50|s|meat|m
+ikanmerah|Ikan merah|Red snapper|g|235|8.90|s|meat|m|seafood
+cencaru|Ikan cencaru|Hardtail fish|g|1000|||meat|m|seafood
+kembung|Ikan kembung|Mackerel (kembung)|g|800|6.09|s|meat|m|seafood
+saba|Ikan saba|Saba mackerel|g|800|5.99|s|meat|m|seafood
+salmon|Salmon|Salmon|g|1000|35.57|2026-10|meat|m|seafood
+udang|Udang|Prawns|g|1000|18.60|2026-08|meat|m|seafood
+sotong|Sotong|Squid|g|800|17.95|s|meat|m|seafood
+ketam|Ketam|Crab|g|1000|||meat|m|seafood
+bebola|Bebola ikan|Fish balls|g|200|3.45|s|meat|m|seafood,egg,soy,wheat
+tuna|Tuna dalam tin|Canned tuna|g|150|3.48|s|shop|m|seafood
+tjepun|Tauhu telur Jepun|Egg tofu|g|130|0.75|s|shop|m|egg,soy|w
+tauhu|Tauhu|Tofu|g|300|1.32|s|shop|v|soy|w
+ful|Kacang pool dalam tin|Canned broad beans|g|400|||shop|v
+kimchi|Kimchi|Kimchi|g|500|8.45|s|shop|v|seafood
+ikanmasin|Ikan masin|Salted fish|g|150|5.50|s|shop|k|seafood
+tauge|Tauge|Bean sprouts|g|500|1.50|s|veg|v||w
+kobis|Kobis|Cabbage|g|1000|2.88|2026-10|veg|v
+lobakm|Lobak merah|Carrot|g|1000|1.95|s|veg|v|||100
+lobakp|Lobak putih|White radish|g|800|1.30|s|veg|v
+sengkuang|Sengkuang|Jicama|g|800|2.40|s|veg|v
+terung|Terung|Brinjal|g|350|2.10|s|veg|v||w
+cendawan|Cendawan|Mushrooms|g|200|1.95|s|veg|v||w
+petai|Petai|Stink beans|g|200|6.98|s|veg|v||w
+kpanjang|Kacang panjang|Long beans|g|250|1.95|s|veg|v||w
+nanas|Nanas|Pineapple|g|1000|||veg|v||w
+benggala|Lada benggala|Capsicum|g|225|1.20|s|veg|v||w|200
+bayam|Bayam|Spinach|g|250|1.07|s|veg|v||w
+kailan|Kailan|Kailan|g|200|2.68|s|veg|v||w
+salad|Daun salad|Lettuce|n|1|2.25|s|veg|v||w
+serai|Serai|Lemongrass|g|170|1.00|s|veg|a|||15
+cilim|Cili merah|Red chilli|g|200|1.80|s|veg|a||w|10
+cilih|Cili hijau|Green chilli|g|200|1.80|s|veg|a||w|10
+cilip|Cili padi|Small hot chilli|g|100|1.35|s|veg|a||w
+daunbawang|Daun bawang|Spring onion|g|90|1.70|s|veg|h||w
+selasih|Daun selasih|Basil|g|30|2.50|s|veg|h||w
+parsli|Daun parsli|Parsley|g|100|||veg|h||w
+pudina|Daun pudina|Mint|g|100|||veg|h||w
+limau|Limau nipis|Lime|n|10|||veg|j||w
+lemon|Lemon|Lemon|n|1|0.55|s|veg|j||w
+danggur|Daun anggur|Grape leaves|g|500|||shop|v
+beehoon|Bee hoon|Rice vermicelli|g|400|1.60|s|shop|n
+kt|Kuey teow|Flat rice noodles|g|1000|2.95|s|shop|n||w
+makaroni|Makaroni|Macaroni|g|500|2.20|s|shop|n|wheat
+spageti|Spageti|Spaghetti|g|500|2.20|s|shop|n|wheat
+maggi|Mee Maggi|Maggi noodles (packets)|n|5|3.84|2026-10|shop|n|wheat,soy
+laksa|Mee laksa|Laksa noodles|g|420|1.95|s|shop|n||w
+laksam|Laksam|Laksam rice rolls|g|500|||shop|n||w
+ramen|Mee ramen|Ramen noodles|g|600|4.80|s|shop|n|wheat,egg
+udon|Mee udon|Udon noodles|g|200|1.20|s|shop|n|wheat
+suhun|Suhun|Glass noodles|g|400|2.60|s|shop|n
+ttk|Kuih beras Korea|Korean rice cakes|g|500|3.56|s|shop|v|wheat
+wantan|Kulit wantan|Wonton skins|g|200|2.00|s|shop|v|wheat,egg|w
+basmati|Beras basmati|Basmati rice|g|1000|4.50|s|shop|v
+berasjepun|Beras Jepun|Japanese rice|g|1000|||shop|v
+bulgur|Bulgur|Bulgur wheat|g|500|||shop|v|wheat
+barli|Barli|Barley|g|500|1.70|s|shop|v|wheat
+kuda|Kacang kuda|Chickpeas|g|500|2.55|s|shop|v
+kacang|Kacang tanah|Peanuts|g|300|2.38|s|shop|v|peanut
+kismis|Kismis|Raisins|g|250|||shop|v
+nori|Rumpai laut nori|Nori seaweed sheets|n|10|||shop|v
+rumpair|Rumpai laut kering|Dried seaweed (wakame)|g|50|||shop|v
+pita|Roti pita|Pita bread|n|5|||shop|b|wheat|w
+roti|Roti|Bread|g|400|2.50|s|shop|b|wheat|w
+tepung|Tepung gandum|Plain flour|g|1000|2.15|s|shop|c|wheat
+sroti|Serbuk roti|Breadcrumbs|g|200|||shop|c|wheat
+nestum|Nestum|Nestum cereal|g|220|3.36|s|shop|v|wheat,dairy
+susu|Susu cair|Evaporated milk|g|390|2.34|s|shop|l|dairy
+yogurt|Yogurt|Plain yoghurt|ml|200|1.22|s|shop|y|dairy|w
+mentega|Mentega|Butter|g|250|6.35|s|shop|f|dairy
+keju|Keju mozzarella|Mozzarella cheese|g|250|7.07|s|shop|v|dairy`.split("\n").forEach(r=>{const[k,bm,en,u,base,p,src,sec,ro,al,wk,pc]=r.split("|");ING[k]={bm,en,u,base:+base,sec,r:ro};const x=ING[k];if(p)x.p=+p;if(src==="s")x.ss=1;else if(src)x.ref=src;if(ro==="m")x.main=1;if(al)x.al=al.split(",");if(wk)x.wk=1;if(pc)x.pc=+pc});
+Object.entries({ayam:"m",ikan:"m",daging:"m",telur:"e",beras:"r",mee:"n",bilis:"k",santan:"l",kentang:"v",tomato:"v",sawi:"v",timun:"v",bmerah:"a",bbesar:"a",bputih:"a",halia:"a"}).forEach(([k,r])=>ING[k].r=r);
+/* id|malay|english|p = fried with the onions, s = seasoning|allergens */
+`kcair|Kicap cair|Light soy sauce|s|soy,wheat
+tiram|Sos tiram|Oyster sauce|s|seafood,soy,wheat
+scili|Sos cili|Chilli sauce|s
+sikan|Sos ikan|Fish sauce|s|seafood
+hitam|Lada hitam|Black pepper|s
+tomyam|Pes tom yam|Tom yam paste|p|seafood,soy
+taucu|Taucu|Fermented soybean paste|p|soy,wheat
+bijan|Minyak bijan|Sesame oil|s|sesame
+kerisik|Kerisik|Toasted grated coconut|s
+kurma|Rempah kurma|Korma spice|p
+briyani|Rempah briyani|Biryani spice|p
+gmasala|Garam masala|Garam masala|p
+kerutuk|Rempah kerutuk|Kerutuk spice|p
+gochujang|Gochujang (halal)|Gochujang chilli paste (halal)|s|soy,wheat
+gochugaru|Serbuk cili Korea|Korean chilli flakes|p
+miso|Miso (halal)|Miso paste (halal)|s|soy,wheat
+jjajang|Pes kacang hitam (halal)|Black bean paste (halal)|p|soy,wheat
+rouxkari|Kiub kari Jepun (halal)|Japanese curry cubes (halal)|s|wheat,soy,dairy
+cuka|Cuka|Vinegar|s
+jintan|Jintan putih|Cumin|p
+paprika|Serbuk paprika|Paprika|p
+kmanis|Kayu manis|Cinnamon|p
+rempah|Bunga lawang, kayu manis dan cengkih|Star anise, cinnamon and cloves|p
+ketumbar|Serbuk ketumbar|Ground coriander|p
+ckering|Cili kering|Dried chilli|p
+lengkuas|Lengkuas|Galangal|p
+dlimau|Daun limau purut|Kaffir lime leaves|s
+dkunyit|Daun kunyit|Turmeric leaf|s
+dkari|Daun kari|Curry leaves|p
+dkesum|Daun kesum|Laksa leaves|s
+bkantan|Bunga kantan|Torch ginger flower|s
+akeping|Asam keping|Dried sour fruit slices|s
+gmelaka|Gula Melaka|Palm sugar|s
+tjagung|Tepung jagung|Cornflour|t
+petis|Petis udang|Prawn paste sauce|s|seafood
+ukering|Udang kering|Dried prawns|p|seafood
+pmerah|Pes kari merah Thai|Thai red curry paste|p|seafood
+phijau|Pes kari hijau Thai|Thai green curry paste|p|seafood
+pmassaman|Pes kari Massaman|Massaman curry paste|p|seafood,peanut
+tahini|Tahini|Tahini (sesame paste)|s|sesame
+zaitun|Minyak zaitun|Olive oil|s
+arab|Rempah Arab|Arab mixed spice|p
+herba|Rempah sup herba (halal)|Herbal soup mix (halal)|p
+ginseng|Ginseng dan kurma merah|Ginseng and red dates|s
+dashi|Stok dashi (halal)|Dashi stock (halal)|s|seafood
+pandan|Daun pandan|Pandan leaves|s`.split("\n").forEach(r=>{const[k,bm,en,ro,al]=r.split("|");PAN[k]={bm,en,r:ro};if(al)PAN[k].al=al.split(",")});
+["kunyit","cili","kari","sup","soto","belacan"].forEach(k=>PAN[k].r="p");["stomato","kicap","asam","lada","gula"].forEach(k=>PAN[k].r="s");
+/* ===== 2c. THE MENU =====
+   Groups in the order given. "=9" is one of the hand-written dishes above; "=@Name" shows a dish in a second group.
+   name|english~malay description|method|ingredients|sauces and spices|flags+extra steps */
+const GR=[["ng","Nasi Goreng","Fried Rice","u"],["daging","Daging","Beef","u"],["ayam","Ayam","Chicken","u"],["mee","Mee dan Laksa","Noodles and Laksa","u"],["ikan","Ikan","Fish","u"],["telur","Telur dan Kacang","Eggs and Beans","u"],["udang","Udang","Prawns","u"],["cina","Cina","Chinese","a"],["thai","Thai","Thai","a"],["india","India","Indian","a"],["korea","Korea","Korean","a"],["jepun","Jepun","Japanese","a"],["arab","Timur Tengah dan lain-lain","Middle East and more","a"]];
+const GL={};
+const MAC={A:{bmerah:50,bputih:10},B:{bbesar:100,bputih:10},R:{beras:150},D:{daging:300},C:{ayam:500},F:{ikan:400},P:{udang:250},E:{telur:4}};
+/* cooking minutes and cups of water by main ingredient */
+const TM={ayam:25,daging:60,kambing:75,ekor:120,tulang:90,tetel:120,rusuk:90,cincang:10,ikan:12,ikanmerah:12,saba:12,kembung:12,udang:5,sotong:5,ketam:15,bebola:8,tuna:5,tjepun:5},
+ TG={ayam:30,daging:10,ikan:15,saba:12},WT={ayam:1,daging:3,kambing:3,ikan:1,udang:.5,ketam:1};
+const jn=(ks,l)=>{const a=ks.map(k=>{const s=(ING[k]||PAN[k])[l];return s[0].toLowerCase()+s.slice(1)});return a.length<2?a.join(""):a.slice(0,-1).join(", ")+(l==="bm"?" dan ":" and ")+a[a.length-1]};
+const X=(bm,en,ks,pic,min)=>[bm.replace(/#(\d)/g,(_,i)=>jn(ks[i],"bm")),en.replace(/#(\d)/g,(_,i)=>jn(ks[i],"en")),pic,min];
+function build(d,m,fl,extra){
+ const I=Object.keys(d.ing),R=r=>I.filter(k=>ING[k].r===r),f=c=>fl.includes(c),num=(c,v)=>{const x=fl.match(new RegExp(c+"(\\d+)"));return x?+x[1]:v},has=k=>pk.includes(k),pk=d.pan.map(p=>p[0]),
+  M=R("m"),A=R("a"),L=R("l"),Y=R("y"),N=R("n"),K=R("k"),H=R("h"),J=R("j"),B=R("b"),C=R("c"),egg=I.includes("telur"),wetM=["su","ma","ms","lk"].includes(m),
+  /* leaves and sour fruit simmer in the gravy; they are not fried */
+  W=wetM?pk.filter(k=>["akeping","dlimau","dkunyit","herba","dkesum","bkantan"].includes(k)):[],
+  turm=m==="ca"&&pk.filter(k=>PAN[k].r==="p").join()==="kunyit",
+  P=pk.filter(k=>PAN[k].r==="p"&&!W.includes(k)&&!turm),Q=[...pk.filter(k=>PAN[k].r==="s"&&!W.includes(k)),"garam"],thick=has("tjagung"),
+  nut=R("v").includes("kacang"),raw=["ng","mg","mb","ms"].includes(m)&&I.includes("timun"),V=R("v").filter(k=>k!=="kacang"&&!(raw&&k==="timun")),
+  BW=V.filter(k=>["barli","rumpair"].includes(k)),HARD=V.filter(k=>["kentang","lobakm","lobakp","sengkuang","terung","kobis"].includes(k)),SOFT=V.filter(k=>!BW.includes(k)&&!HARD.includes(k)),
+  o=[],put=(...a)=>o.push(X(...a)),mt=num("t",Math.max(0,...M.map(k=>TM[k]))),fishy=mt<=15,long=mt>=60&&(m==="ma"||m==="su"),bones=M.filter(k=>["tulang","ekor","rusuk","tetel"].includes(k)),
+  blend=!f("n")&&A.includes("bmerah")&&["ma","ng","mg","mb","ms","ca","gk","lk"].includes(m)||m==="lk"||m==="bk"&&L.length>0,GA=blend?A.filter(k=>k!=="serai"):[],lg=A.includes("serai");
+ const prep=()=>{
+   if(M.includes("udang"))put("Kupas udang dan buang uratnya.","Peel the prawns and remove the vein.",[],"bowl");
+   if(M.includes("ketam"))put("Bersihkan ketam dan potong dua. Ketuk penyepitnya supaya senang dimakan.","Clean the crab and cut in half. Crack the claws so they are easy to eat.",[],"bowl");
+   const sk=P.filter(k=>["ckering","ukering"].includes(k));if(sk.length&&!f("c")&&!f("h"))put("Rendam #0 dalam air panas sampai lembut. Toskan dan kisar.","Soak the #0 in hot water until soft. Drain and blend.",[sk],"bowl",10);
+   if(has("asam"))put("Bancuh asam jawa dengan 3 sudu besar air panas. Tapis dan buang biji.","Mix the tamarind with 3 tablespoons of hot water. Strain and throw away the seeds.",[],"bowl");
+   if(nut)put("Goreng kacang tanah tanpa minyak sampai wangi. Tumbuk sampai kecil.","Toast the peanuts in a dry pan until they smell good. Crush them small.",[],"pan");
+   if(V.includes("ttk"))put("Rendam kuih beras dalam air. Potong kecil supaya senang ditelan.","Soak the rice cakes in water. Cut them small so they are easy to swallow.",[],"bowl",10);
+   if(V.includes("rumpair"))put("Rendam rumpai laut dalam air sampai lembut. Toskan dan potong kecil.","Soak the seaweed in water until soft. Drain and cut small.",[],"bowl",10);
+   if(V.includes("kentang")&&m==="ca")put("Potong kentang nipis-nipis. Goreng sampai lembut dan kuning. Angkat.","Slice the potatoes thinly. Fry until soft and golden. Take out.",[],"pan");
+   if(V.includes("kentang")&&m==="mg")put("Potong kentang kecil-kecil. Rebus sampai lembut. Toskan.","Cut the potatoes small. Boil until soft. Drain.",[],"pot",10)},
+  cut=()=>{prep();const skip=["tauge","ttk","barli","rumpair","ful","kimchi",...(["ca","mg"].includes(m)?["kentang"]:[])],a=[...(blend?[]:A.filter(k=>k!=="serai")),...V.filter(k=>!skip.includes(k)),...H],b=M.filter(k=>["daging","ayam","kambing","sotong"].includes(k)&&!num("b",0)),thin=["ca","ng","mg","mb"].includes(m)||m==="ms"&&mt<=20;
+   if(GA.length)put("Kisar #0 sampai halus."+(lg?" Ketuk serai.":""),"Blend the #0 until fine."+(lg?" Crush the lemongrass.":""),[GA],"bowl");
+   if(a.length||b.length)put((a.length?"Basuh dan potong #0.":"")+(b.length?(a.length?" Kemudian potong #1":"Potong #1")+(thin?" nipis-nipis.":"."):"")+(lg&&!blend?" Ketuk serai.":""),(a.length?"Wash and cut the #0.":"")+(b.length?(a.length?" Then cut the #1":"Cut the #1")+(thin?" thinly.":"."):"")+(lg&&!blend?" Crush the lemongrass.":""),[a,b],"bowl")},
+  oil=R("f").length?["Panaskan minyak dan mentega, api sederhana.","Heat the oil and butter on medium."]:["Panaskan minyak, api sederhana.","Heat the oil on medium."],
+  tum=skip=>{const p=P.filter(k=>k!==skip);
+   if(blend&&GA.length)put(oil[0]+" Tumis bahan kisar"+(lg?" dan serai":"")+" sampai wangi.",oil[1]+" Fry the blended mix"+(lg?" and lemongrass":"")+" until it smells good.",[],"onion");
+   else if(A.length)put(oil[0]+" Tumis #0 sampai wangi.",oil[1]+" Fry the #0 until they smell good.",[A],"onion");
+   if(p.length){const dry=!has("cili")&&p.some(k=>["kari","kurma","kerutuk","gmasala","ketumbar","sup","soto"].includes(k));put((A.length?"":oil[0]+" ")+(dry?"Masukkan #0 bersama 2 sudu besar air supaya tidak hangus.":"Masukkan #0.")+" Kacau sampai wangi dan minyak naik.",(A.length?"":oil[1]+" ")+(dry?"Add the #0, with 2 tablespoons of water so it does not burn.":"Add the #0.")+" Stir until it smells good and the oil rises.",[p],"red")}},
+  stir=()=>{if(M.length)put("Masukkan #0. Kacau sampai masak betul.","Add the #0. Stir until fully cooked.",[M],"pan")},
+  veg=(h,q)=>{if(h.length)put("Masukkan #0. Masak sampai lembut.","Add the #0. Cook until soft.",[h],"pot",10);if(q.length)put("Masukkan #0. Masak sekejap sampai lembut.","Add the #0. Cook briefly until soft.",[q],"pot",4)},
+  milk=()=>{const z=[...L,...Y];if(z.length)put("Masukkan #0. Kacau perlahan dengan api kecil.","Add the #0. Stir gently on low heat.",[z],"red",5)},
+  season=()=>put("Masukkan #0. Rasa dan ubah ikut suka.","Add the #0. Taste and adjust.",[Q],"red"),
+  thk=()=>{if(thick)put("Bancuh tepung jagung dengan sedikit air. Masukkan dan kacau sampai pekat.","Mix the cornflour with a little water. Add it and stir until thick.",[],"red")},
+  crack=()=>{if(egg)put("Pecahkan telur ke dalam kuah. Masak sampai telur keras.","Crack the eggs into the gravy. Cook until the eggs are set.",[],"pot",5)},
+  boilE=()=>{if(egg)put("Rebus telur sampai keras. Kupas kulitnya.","Boil the eggs until hard. Peel them.",[],"pot",10)},
+  noodle=()=>{const k=N[0];if(!k)return;["beehoon","suhun"].includes(k)?put("Rendam #0 dalam air panas sampai lembut. Toskan.","Soak the #0 in hot water until soft. Drain.",[N],"bowl"):["mee","kt","laksa","laksam"].includes(k)?put("Bilas #0 dengan air panas. Toskan.","Rinse the #0 with hot water. Drain.",[N],"bowl"):put("Rebus #0 sampai lembut. Toskan.","Boil the #0 until soft. Drain.",[N],"pot")},
+  fin=()=>{o.push(...extra);if(raw)put("Hiris timun dan letak di atas.","Slice the cucumber and put it on top.",[],"plate");if(H.length&&!["bk","ku"].includes(m))put("Tabur #0.","Sprinkle the #0 on top.",[H],"plate");if(nut)put("Tabur kacang tanah.","Sprinkle the peanuts on top.",[],"plate");if(J.length&&!f("c")&&m!=="bk")put("Perah #0 di atas.","Squeeze the #0 over the top.",[J],"plate")},
+  scram=()=>{if(egg&&!f("e"))put("Tolak ke tepi kuali. Masukkan telur dan kacau sampai masak.","Push to the side of the pan. Add the eggs and stir until cooked.",[],"pan")},
+  crisp=()=>{if(K.includes("ikanmasin"))put("Rendam ikan masin dalam air supaya kurang masin. Lap kering, buang tulang dan potong kecil.","Soak the salted fish in water to make it less salty. Pat dry, remove the bones and cut small.",[],"bowl",10);if(K.includes("bilis"))put("Bilas ikan bilis dan lap sampai kering betul.","Rinse the dried anchovies and pat completely dry.",[],"bowl");if(K.length)put("Panaskan minyak, api sederhana. Goreng #0 sampai garing. Angkat.","Heat the oil on medium. Fry the #0 until crisp. Take out.",[K],"pan")},
+  wet=()=>{const one=V.length+Q.length===1,J1=one?" dan ":", ",J2=one?" and ":", ";put("Masukkan {c0.5} air"+J1+"#0. Kacau sampai "+(V.length?"sayur lembut.":"kuah pekat sedikit."),"Add {c0.5} of water"+J2+"#0. Stir until "+(V.length?"the vegetables are soft.":"the sauce thickens a little."),[[...V,...Q]],"red",V.length?5:3)},
+  water=w=>put(`Masukkan {c${w}} air${W.length===1?" dan #0":W.length?", #0":""}. Biar mendidih.`,`Add {c${w}} of water${W.length===1?" and #0":W.length?", #0":""}. Let it boil.`,[W],"pot"),
+  main=()=>{const z=[...M,...(fishy?[]:BW)];if(z.length)put("Masukkan #0. Tutup, api kecil."+(mt>=60?" Tambah air panas kalau kering.":""),"Add the #0. Cover, low heat."+(mt>=60?" Add hot water if it gets dry.":""),[z],"pot",mt);
+   if(long&&!f("-"))o.push(["Sementara menunggu, masak nasi. Basuh beras, masukkan air dan hidupkan periuk nasi.","While waiting, cook the rice. Wash the rice, add water and switch on the rice cooker.","rice"])},
+  blanch=()=>{if(bones.length)put("Rebus #0 dalam air mendidih. Buang air itu dan bilas supaya sup jernih.","Boil the #0 in water. Throw away that water and rinse, so the soup is clear.",[bones],"pot",10)};
+ if(!["x","ng","mg","mb","ms","lk"].includes(m)&&!f("-")&&!long||f("r"))o.push(RICE);
+ if(m==="x"){o.push(...extra);return o}
+ if(m==="ng"||m==="mg"){
+  if(m==="ng")put("Guna nasi sejuk dari peti sejuk. Kalau tiada, masak nasi dan biar sejuk sekejap.","Use cold rice from the fridge. If there is none, cook rice and let it cool briefly.",[],"rice");noodle();
+  const b=num("b",0);if(b)put("Potong #0 kecil-kecil. Rebus sampai lembut. Toskan.","Cut the #0 small. Boil until tender. Drain.",[M],"pot",b);
+  cut();crisp();tum();stir();scram();
+  const mid=[...V,...(m==="ng"?N:[])];if(mid.length)put("Masukkan #0. Kacau sampai lembut.","Add the #0. Stir until soft.",[mid],"pan",3);
+  put(m==="ng"?(K.length+Q.length===1?"Masukkan nasi dan #0.":"Masukkan nasi, #0.")+" Kacau sampai nasi panas betul.":"Masukkan #1, #0. Kacau sampai panas dan rata.",m==="ng"?(K.length+Q.length===1?"Add the rice and #0.":"Add the rice, #0.")+" Stir until the rice is very hot.":"Add the #1, #0. Stir until hot and well mixed.",[[...K,...Q],N],m==="ng"?"rice":"pan");fin();return o}
+ if(m==="mb"){noodle();cut();tum();stir();put(`Masukkan {c${num("q",2)}} air, #0. Biar mendidih.`,`Add {c${num("q",2)}} of water, #0. Let it boil.`,[Q],"pot");veg(HARD,SOFT);thk();crack();put("Letak #0 dalam mangkuk. Tuang kuah panas.","Put the #0 in a bowl. Pour over the hot gravy.",[N],"plate");fin();return o}
+ if(m==="ms"){if(!f("p"))boilE();cut();tum();water(mt>=60?6:5);if(fishy){veg(HARD,SOFT);milk();main()}else{main();veg(HARD,SOFT);milk()}season();thk();if(f("p"))crack();noodle();
+  put("Letak #0 dalam mangkuk. Tuang kuah panas."+(egg&&!f("p")?" Tambah telur.":""),"Put the #0 in a bowl. Pour over the hot soup."+(egg&&!f("p")?" Add the egg.":""),[N],"plate");fin();return o}
+ if(m==="lk"){prep();put("Rebus #0 dengan {c3} air. Angkat, buang semua tulang dan hancurkan isinya. Simpan air rebusan.","Boil the #0 in {c3} of water. Take out, remove every bone and flake the fish. Keep the stock.",[M],"pot",12);
+  put("Kisar #0 sampai halus."+(lg?" Ketuk serai.":""),"Blend the #0 until fine."+(lg?" Crush the lemongrass.":""),[GA],"bowl");tum();put("Tapis air rebusan supaya tiada tulang. Masukkan bersama isi ikan"+(W.length===1?" dan #0":W.length?", #0":"")+". Biar mendidih.","Strain the stock so no bones are left. Add it with the fish"+(W.length===1?" and #0":W.length?", #0":"")+". Let it boil.",[W],"pot",10);milk();season();noodle();
+  const bl=V.filter(k=>["tauge","kpanjang"].includes(k)),sl=V.filter(k=>!bl.includes(k));if(V.length)put((sl.length?"Hiris #0 nipis-nipis.":"")+(bl.length?(sl.length?" ":"")+"Celur #1 sampai lembut.":""),(sl.length?"Slice the #0 thinly.":"")+(bl.length?(sl.length?" ":"")+"Blanch the #1 until soft.":""),[sl,bl],"bowl");
+  put("Letak #0 dalam mangkuk. Tuang kuah panas"+(V.length?" dan letak sayur.":"."),"Put the #0 in a bowl. Pour over the hot gravy"+(V.length?" and add the vegetables.":"."),[N],"plate");fin();return o}
+ if(m==="ma"||m==="su"){const only=m==="ma"&&!M.length&&egg,w=num("q",m==="su"?(mt>=90?8:mt>=60?6:fishy?4:5):only?1:Math.max(...M.map(k=>WT[k]||1)));if(only)boilE();blanch();cut();
+  if(f("n"))put(`Didihkan {c${w}} air dengan #0.`,`Boil {c${w}} of water with the #0.`,[[...A,...P,...W]],"pot",5);else{tum();water(w)}
+  if(fishy){veg([...BW,...HARD],SOFT);milk();main()}else{main();veg(HARD,SOFT);if(m==="ma"&&mt>=60&&!L.length)put("Buka tutup. Masak sampai kuah pekat dan daging lembut.","Take off the lid. Cook until the sauce is thick and the meat is tender.",[],"red",10);milk()}
+  if(only)put("Masukkan telur rebus. Masak perlahan.","Add the boiled eggs. Cook gently.",[],"pot",5);season();thk();if(egg&&!only)m==="su"?crack():put("Pukul telur. Tuang perlahan sambil kacau sampai telur masak.","Beat the egg. Pour in slowly and stir until cooked.",[],"red");fin();return o}
+ if(m==="ca"){cut();if(turm)put("Gaul #0 dengan serbuk kunyit dan sedikit garam.","Mix the #0 with the turmeric powder and a little salt.",[M],"bowl");tum();stir();wet();thk();milk();fin();return o}
+ if(m==="gk"||m==="gr"){const base=m==="gk"?["garam"]:[...P,...Q];if(m==="gr"&&A.length)put("Kisar #0.","Blend the #0.",[A],"bowl");
+  if(m==="gk")cut();put("Lap #0 sampai kering. Gaul dengan #1.","Pat the #0 dry. Mix with the #1.",[M,[...(m==="gr"?A:[]),...base,...C]],"bowl",m==="gr"&&A.length?15:0);put("Panaskan minyak, api sederhana. Goreng #0 sampai masak dan kuning. Angkat.","Heat the oil on medium. Fry the #0 until golden and cooked. Take out.",[M],"pan");
+  if(m==="gk"){tum();wet();thk();put("Masukkan #0. Gaul perlahan dengan sos.","Add the #0. Mix gently with the sauce.",[M],"red")}fin();return o}
+ if(m==="bk"){const simple=f("c")||L.length,mar=simple?[...P.filter(k=>k==="kunyit"),"garam"]:[...P,...Q,...Y],slice=M.includes("daging")?["Potong daging lembu nipis-nipis. ","Cut the beef thinly. "]:["",""];
+  if(!simple&&A.length)put("Kisar #0.","Blend the #0.",[A],"bowl");put(slice[0]+"Gaul #0 dengan #1. Simpan dalam peti sejuk.",slice[1]+"Mix the #0 with the #1. Keep in the fridge.",[M,[...(simple?[]:A),...mar]],"bowl",30);
+  prep();if(L.length){put("Kisar #0 sampai halus."+(lg?" Ketuk serai.":""),"Blend the #0 until fine."+(lg?" Crush the lemongrass.":""),[GA],"bowl");tum("kunyit");put("Masukkan #0. Kacau sampai pekat.","Add the #0. Stir until thick.",[[...L,...Q]],"red")}
+  put("Bakar #0 dalam ketuhar 200°C atau kuali. Balikkan sekali.","Grill the #0 in the oven at 200°C or in a pan. Turn once.",[M],"pan",Math.max(...M.map(k=>TG[k]||15)));
+  if(L.length)put("Sapu sos atas #0. Bakar sekejap lagi.","Spread the sauce over the #0. Grill a little longer.",[M],"red",5);
+  if(f("c")){const c=[...P.filter(k=>k!=="kunyit"),...Q];put("Untuk pencicah: hiris #0. Campur dengan sedikit air panas, #1."+(J.length?" Perah limau nipis.":""),"For the dip: slice the #0. Mix with a little hot water, #1."+(J.length?" Squeeze in the lime.":""),[[...A,...V],c],"bowl")}
+  else if(B.length)put("Potong #0. Panaskan roti dan isi dengan #1.","Cut the #0. Warm the bread and fill it with the #1.",[[...V,...J],[...M,...V]],"plate");else if(V.length+J.length)put((V.includes("lobakp")?"Parut lobak putih. ":V.includes("kobis")?"Hiris kobis nipis-nipis. ":"")+"Hidangkan dengan #0.",(V.includes("lobakp")?"Grate the white radish. ":V.includes("kobis")?"Slice the cabbage thinly. ":"")+"Serve with the #0.",[[...V,...J]],"plate");fin();return o}
+ if(m==="ku"){put("Basuh dan hiris #0.","Wash and slice the #0.",[[...A,...H]],"bowl");put(f("w")?"Letak #0 dalam mangkuk tahan panas. Tambah {c2} air, #1.":"Letak #0 atas pinggan tahan panas. Letak #1 di atas.",f("w")?"Put the #0 in a heatproof bowl. Add {c2} of water, #1.":"Put the #0 on a heatproof plate. Top with the #1.",[M,[...A,...H,...Q]],"bowl");
+  put("Kukus atas air yang sudah mendidih. Tutup.","Steam over boiling water. Cover.",[],"pot",f("w")?20:15);fin();return o}
+ if(m==="tm"){cut();put("Goreng telur sampai masak betul. Angkat.","Fry the eggs until fully set. Take out.",[],"pan");tum();wet();put("Tuang sos panas atas telur.","Pour the hot sauce over the eggs.",[],"plate");fin();return o}
+ throw Error(m)}
+function look(d,m){const I=Object.keys(d.ing),p=d.pan.map(x=>x[0]),has=k=>p.includes(k),mn=I.find(k=>ING[k].main),
+  sauce=m==="su"||m==="ms"||m==="ku"?(has("cili")||has("tomyam")||has("gochugaru")?"#D9622B":"#EBCB6B"):has("phijau")||I.includes("cilih")&&!has("taucu")?"#7E9A3B":has("cili")||has("stomato")||has("gochujang")||has("pmerah")||has("ckering")?"#C93A1E":has("kicap")||has("hitam")||has("tiram")||has("kcair")||has("jjajang")?"#5A3118":has("kari")||has("kunyit")||has("kurma")||has("kerutuk")||has("pmassaman")?"#D98A1F":I.includes("santan")?"#F3E3B5":"#C98B3C",
+  c={ayam:["#E8A95A","#A9661B"],udang:["#F2936B","#B9502B"],ketam:["#E8653A","#9C3516"],sotong:["#F6E9E2","#B99A8C"],bebola:["#FFF8EA","#C9BFA6"],tjepun:["#F9E7A6","#C9A13C"],salmon:["#F58E6C","#C25A38"],tuna:["#E3B79A","#A8775A"]}[mn]||(mn&&ING[mn].al?["#B7C4C8","#78898F"]:mn?["#7B4526","#43210F"]:I.includes("telur")?["#FFF6DA","#D9A93A"]:["#A9C37F","#5C7A35"]);
+ const t=m==="ng"||d.g==="ng"?"rice":["mg","mb","ms","lk"].includes(m)?"noodle":["ikan","ikanmerah","cencaru","saba"].includes(mn)?"fish":"chunk";
+ return[t,["#F2B632","#8DB36B","#E58A3A"][d.id%3],sauce,t==="noodle"?(I.includes("mee")||I.includes("ramen")?"#F4DE8E":"#FFF9EC"):c[0],t==="noodle"?"#C9962B":c[1],c]}
+function loadMenu(txt){let g="",nid=11;for(const line of txt.trim().split("\n")){
+ if(line[0]==="#"){g=line.slice(1);GL[g]=[];continue}
+ if(line[0]==="="){const d=line[1]==="@"?DISH.find(x=>x.n===line.slice(2)):DISH.find(x=>x.id===+line.slice(1));GL[g].push(d.id);if(!d.g)d.g=g;continue}
+ const[n,desc,m,is,ps,tail=""]=line.split("|"),[en,bm=""]=desc.split("~"),plus=tail.indexOf("+"),fl=plus<0?tail:tail.slice(0,plus),
+  extra=plus<0?[]:tail.slice(plus+1).split("^").map(s=>{const[a,b,c,t]=s.split("~");return[a,b,c||"bowl",+t||0]}),ing={},pan=[];
+ for(const t of is.split(" ").filter(Boolean)){if(MAC[t])Object.assign(ing,MAC[t]);else{const r=t.match(/^([a-z]+)([\d.]+)$/);if(!r||!ING[r[1]])throw Error(n+": "+t);ing[r[1]]=+r[2]}}
+ if(!["x","mg","mb","ms","lk"].includes(m)&&!fl.includes("-"))ing.beras=150;
+ for(const t of ps.split(" ").filter(Boolean)){const r=t.match(/^([a-z]+?)(?:([\d.]+)([bt]))?$/);if(!r||!PAN[r[1]])throw Error(n+": "+t);pan.push(r[2]?[r[1],+r[2],r[3]==="b"?"tbsp":"tsp"]:[r[1],0,"taste"])}
+ if(!fl.includes("0")&&m!=="ku"&&!fl.includes("s")&&!fl.includes("n"))pan.push(["minyak",m==="su"||m==="ms"?1:m==="gk"||m==="gr"?6:3,"tbsp"]);pan.push(["garam",0,"taste"]);
+ const d={id:nid++,n,en,bm,g,ing,pan};const cp=fl.match(/@(\d+)/);d.st=cp?DISH.find(x=>x.id===+cp[1]).st:build(d,m,fl,extra);d.art=look(d,m==="x"&&fl.includes("s")?"su":m);
+ if(m==="su"||m==="ku"||fl.includes("s"))d.soft=1;if(fl.includes("!"))d.no=1;if(fl.includes("0"))d.cold=1;DISH.push(d);GL[g].push(d.id)}}
+loadMenu(`
+#ng
+=9
+Nasi Goreng Pattaya|Fried rice wrapped in omelette|ng|A ayam150 telur3 lobakm50|kicap1b scili1b|e+Dadar telur nipis-nipis dalam kuali. Letak nasi di tengah dan lipat.~Make a thin omelette with the eggs. Put the rice in the middle and fold.~pan^Tuang sedikit sos cili di atas.~Spoon a little chilli sauce on top.~plate
+Nasi Goreng USA|Fried rice with red beef and egg|ng|A daging150 telur2|stomato2b scili1b|e+Goreng telur mata sampai masak. Letak atas nasi.~Fry the eggs until set. Put them on the rice.~pan
+Nasi Goreng Cina|Chinese-style fried rice|ng|bputih10 ayam100 telur2 lobakm50 daunbawang20|kcair1b lada tiram1t
+Nasi Goreng Ikan Masin|Salted fish fried rice|ng|A ikanmasin40 telur2 cilip10 sawi50|
+Nasi Goreng Ikan Bilis|Anchovy fried rice|ng|A bilis40 telur2 cilim20|
+Nasi Goreng Tom Yam|Tom yam fried rice|ng|A ayam100 udang80 telur2 kpanjang50|tomyam1.5b dlimau
+Nasi Goreng Belacan|Shrimp paste fried rice|ng|A udang80 telur2 kpanjang50|cili1b belacan1t
+Nasi Goreng Petai|Stink bean fried rice|ng|A petai80 bilis20 telur2|cili1b belacan1t
+Nasi Goreng Paprik|Paprik fried rice|ng|A ayam150 telur2 kpanjang50 lobakm50|cili1b tiram1b scili1b dlimau
+Nasi Goreng Daging Merah|Fried rice with red beef|ng|A daging150 telur2|cili1b stomato2b kicap1b
+Nasi Goreng Kambing|Mutton fried rice|ng|A kambing200 telur2|kari1b kicap1b|b60
+Nasi Goreng Seafood|Seafood fried rice|ng|A udang100 sotong100 telur2|kcair1b tiram1b lada
+Nasi Goreng Kerabu|Herb fried rice|x|A beras150 bilis20 serai15 kpanjang50 timun100|kerisik2b bkantan dkesum dlimau|+Guna nasi sejuk dari peti sejuk. Kalau tiada, masak nasi dan biar sejuk sekejap.~Use cold rice from the fridge. If there is none, cook rice and let it cool briefly.~rice^Hiris halus serai, kacang panjang, timun, bunga kantan, daun kesum dan daun limau purut.~Slice the lemongrass, long beans, cucumber, torch ginger flower, laksa leaves and kaffir lime leaves very finely.~bowl^Bilas ikan bilis dan lap kering. Goreng sampai garing. Angkat.~Rinse the dried anchovies and pat dry. Fry until crisp. Take out.~pan^Kisar bawang merah dan bawang putih. Tumis sampai wangi.~Blend the shallots and garlic. Fry until they smell good.~onion^Masukkan kacang panjang. Kacau sampai lembut.~Add the long beans. Stir until soft.~pan~3^Masukkan nasi dan garam. Kacau sampai nasi panas betul.~Add the rice and salt. Stir until the rice is very hot.~rice^Masukkan kerisik, ikan bilis, timun dan semua daun yang dihiris. Gaul rata.~Add the toasted coconut, anchovies, cucumber and all the sliced herbs. Mix well.~plate
+Nasi Goreng Kunyit|Turmeric fried rice|ng|A ayam150 kpanjang50 lobakm50|kunyit1t lada
+Nasi Goreng Jawa|Javanese fried rice|ng|A ayam100 udang80 telur2 sawi50|cili1b kicap1b belacan.5t
+Nasi Goreng Mawut|Fried rice with noodles|ng|A ayam100 mee100 telur2 kobis80|cili1b kicap1b
+Nasi Goreng Nanas|Pineapple fried rice|ng|A udang100 telur2 nanas150|kari1t kcair1b
+#daging
+Daging Black Pepper|Black pepper beef|ca|D B benggala100|hitam1b tiram1b kicap1b tjagung1t
+Daging Paprik|Spicy paprik beef|ca|D B kpanjang80 lobakm50|cili1b tiram1b scili1b dlimau
+=7
+Daging Masak Tomato|Beef in tomato sauce|ma|D B halia10 tomato100|stomato4b cili1b gula1t
+Daging Masak Pindang|Sour spiced beef|ma|D A halia10 serai15|ckering1b asam1b kunyit1t ketumbar1b lengkuas1t gula1t
+Kari Daging|Beef curry|ma|D A halia10 kentang200 santan100|kari3b rempah dkari
+Daging Goreng Pattaya|Pattaya-style fried beef|ca|D B benggala100 tomato100|scili2b stomato2b
+Daging Opor Hijau|Green coconut beef|ma|D A halia10 serai15 cilih50 santan200|ketumbar1b lengkuas1t kerisik2b jintan1t
+Daging Masak Asam Kunyit|Sour turmeric beef|ma|D A halia10 serai15|kunyit2t cili1b akeping
+Daging Bistik|Malay beef steak|ca|D bbesar150 bputih10 tomato100 kentang200|kicap2b tiram1b hitam1t
+Daging Masak Minang|Minang-style beef|ma|D A halia10 serai15 santan200|cili3b lengkuas1t kunyit1t dkunyit ketumbar1t gula1t
+Daging Goreng Kunyit|Turmeric fried beef|ca|D B kpanjang80 lobakm50|kunyit2t kcair1b
+Daging Sambal Hijau|Beef in green chilli sambal|ma|D A cilih100 limau1|
+Daging Masak Merah|Beef in red sauce|ma|D B|cili2b stomato3b gula1t
+Daging Masak Kicap Pedas Cili Kering|Spicy soy beef with dried chilli|ma|D B halia10|ckering1b kicap3b
+Daging Panggang Sos Tiram|Grilled beef in oyster sauce|bk|D bputih10|tiram2b kicap1b hitam1t
+Daging Kari Istimewa|Special beef curry|ma|D A halia10 kentang200 tomato100 santan150|kari3b rempah kerisik1b dkari
+=8
+Daging Singgang|Clear sour beef soup|su|D bputih10 halia10 serai15 cilip5|lengkuas1t akeping|n
+Sup Tulang|Beef bone soup|su|tulang600 B halia10 kentang200 tomato100 daunbawang10|sup1b
+Sup Ekor|Oxtail soup|su|ekor600 B halia10 kentang200 lobakm100 daunbawang10|sup1b
+Sup Daging Kobis|Beef and cabbage soup|su|D B halia10 kobis150 lobakm50|sup1b
+Daging Bakar|Grilled beef with tamarind dip|bk|D bmerah30 cilip10 tomato100|kunyit1t asam1b gula1t|c
+Sup Daging Herba|Herbal beef soup|su|D bputih15 halia10 cendawan50|herba1b kcair1b
+Daging Sambal Belado|Beef in red chilli sambal|ca|D A tomato50 limau1|cili3b gula1t
+Daging Sweet Sour|Sweet and sour beef|ca|D B nanas100 benggala100 timun100|stomato3b scili2b cuka1b gula1b tjagung1t
+Sup Daging Tetel|Beef tendon soup|su|tetel400 B halia10 daunbawang10|sup1b
+Sup Daging Halia|Ginger beef soup|su|D B halia40|lada
+Daging Kurma|Beef korma|ma|D B halia10 kentang200 santan150|kurma3b rempah
+Daging Rendang|Beef rendang|x|D A R halia10 serai30 santan200|cili3b lengkuas1b kerisik3b dkunyit gula1t|+Kisar bawang merah, bawang putih, halia dan lengkuas. Ketuk serai. Potong daging lembu.~Blend the shallots, garlic, ginger and galangal. Crush the lemongrass. Cut the beef.~bowl^Panaskan minyak, api sederhana. Tumis bahan kisar, serai dan cili kisar sampai minyak naik.~Heat the oil on medium. Fry the blended mix, lemongrass and chilli paste until the oil rises.~red^Masukkan daging, santan dan {c2} air. Masak dengan api kecil. Kacau sekali-sekala.~Add the beef, coconut milk and {c2} of water. Cook on low heat. Stir now and then.~pot~75^Sementara menunggu, masak nasi. Basuh beras, masukkan air dan hidupkan periuk nasi.~While waiting, cook the rice. Wash the rice, add water and switch on the rice cooker.~rice^Masukkan kerisik, daun kunyit, gula dan garam. Kacau selalu sampai kuah kering dan daging lembut.~Add the toasted coconut, turmeric leaf, sugar and salt. Stir often until the sauce is dry and the beef is tender.~red~25
+#ayam
+=1
+=2
+Ayam Kuzi|Royal-style spiced chicken|ma|C B halia10 tomato50 susu100|kari1b ketumbar1b rempah stomato2b gula1t
+Ayam Kapitan|Kapitan chicken curry|ma|C A halia10 serai15 santan150 limau1|cili2b lengkuas1t dlimau kunyit1t belacan1t
+Ayam Cili Ijo|Chicken in green chilli|gk|C A cilih100 tomato50 limau1|
+Opor Ayam|Coconut chicken stew|ma|C A halia10 serai15 santan200|ketumbar1b lengkuas1t kerisik2b jintan1t
+Ayam Masak Taucu|Chicken in fermented soybean sauce|ma|C B halia10 cilih20|taucu2b gula1t
+Ayam Masak Lemak Putih|Chicken in white coconut gravy|ma|C A halia10 serai15 kentang100 santan200|lada
+Ayam Singgang|Clear sour chicken soup|su|C A halia10 serai15|lengkuas1t kunyit1t akeping|n
+Ayam Panggang|Roast chicken|bk|C bputih10 halia10|kunyit1t ketumbar1t kicap2b
+Ayam Percik|Grilled chicken in coconut sauce|bk|C A halia10 serai15 santan150|cili1b kunyit1t asam1t gula1t
+Ayam Masak Halia|Ginger chicken|ma|C B halia40 daunbawang10|tiram1b kicap1b
+Ayam Black Pepper|Black pepper chicken|ca|ayam400 B benggala100|hitam1b tiram1b kicap1b tjagung1t
+Sup Ayam Cendawan|Chicken and mushroom soup|su|C B halia10 cendawan150|lada
+=3
+Sup Ayam Kampung|Village chicken soup|su|C B halia20|sup1b|t45
+Sup Ayam Sayur|Chicken and vegetable soup|su|C B lobakm100 kobis100 kentang100|lada
+Sup Ayam Berherba|Herbal chicken soup|su|C bputih15 halia10|herba1b
+Sup Ayam Lobak Putih|Chicken and white radish soup|su|C bputih10 halia10 lobakp250|lada
+Sup Ayam Barli|Chicken and barley soup|su|C bputih10 halia10 lobakm50 barli50|lada|t40
+Sup Ayam Rempah|Spiced chicken soup|su|C B halia10 kentang100|sup2b rempah
+Sup Ayam Sengkuang|Chicken and jicama soup|su|C bputih10 halia10 sengkuang250|lada
+Ayam Sweet Sour|Sweet and sour chicken|gk|ayam400 B nanas100 benggala100 tepung40|stomato3b scili2b cuka1b gula1b tjagung1b
+=4
+#mee
+=10
+Bee Hoon Sup Ayam|Chicken vermicelli soup|ms|ayam300 beehoon150 B halia10 tauge50 daunbawang10|sup1b
+Kuey Teow Goreng Ayam|Fried flat noodles with chicken|mg|ayam200 kt300 bputih10 tauge80 sawi50 telur2|cili1b kicap1b tiram1b
+Mee Kari Ayam|Chicken curry noodles|ms|ayam300 mee300 A halia10 tauhu100 tauge80 santan150|kari3b dkari
+Makaroni Goreng Ayam|Fried macaroni with chicken|mg|ayam200 makaroni180 B lobakm50 telur2|scili1b stomato2b
+Kuey Teow Ladna Ayam|Flat noodles in chicken gravy|mb|ayam200 kt300 bputih10 kailan100 telur1|tiram1b kcair1b sikan1t tjagung1b
+Mee Hailam Ayam|Hailam noodles with chicken|mb|ayam200 mee300 B sawi80 cendawan50|tiram1b kicap1b tjagung1b
+Bee Hoon Goreng Putih Ayam|White fried vermicelli with chicken|mg|ayam200 beehoon150 bputih10 kobis80 lobakm50 telur2|kcair1b lada
+Makaroni Sup Ayam|Chicken macaroni soup|ms|ayam300 makaroni150 B halia10 lobakm80 kentang100|sup1b
+Mee Bandung Ayam|Bandung noodles with chicken|mb|ayam200 mee300 A tomato50 sawi50 telur2|cili2b ukering1b stomato2b
+Mee Rebus Daging|Noodles in thick beef gravy|ms|daging200 mee300 A halia10 kentang200 tauhu100 tauge50 telur2 limau1|kari1b taucu1b ukering1b tjagung1b gula1t
+Kuey Teow Sup Daging|Beef flat noodle soup|ms|daging250 kt300 B halia10 tauge50 daunbawang10|sup1b
+Mee Goreng Daging|Fried noodles with beef|mg|daging200 mee300 B sawi80 tauge50 telur2|cili1b kicap1b tiram1b
+Bee Hoon Goreng Singapore (Daging)|Singapore fried vermicelli with beef|mg|daging200 beehoon150 B tauge80 benggala50 telur2|kari1t kcair1b scili1b
+Mee Kuah Daging|Noodles in beef gravy|mb|daging200 mee300 B tomato50 sawi80 telur2|cili1b stomato2b|q3
+Kuey Teow Kungfu Daging|Kungfu flat noodles with beef|mb|daging200 kt300 bputih10 halia10 sawi80 lobakm50 telur1|tiram1b kcair1b tjagung1b
+Makaroni Bakar Daging|Baked beef macaroni|x|cincang250 makaroni180 B tomato100 susu150 telur2 keju80|stomato2b kari1t|+Rebus makaroni sampai lembut. Toskan.~Boil the macaroni until soft. Drain.~pot^Tumis bawang sampai wangi. Masukkan daging cincang dan kacau sampai masak.~Fry the onion and garlic. Add the minced beef and stir until cooked.~pan^Masukkan tomato, sos tomato, rempah kari dan garam. Kacau sampai pekat.~Add the tomato, tomato sauce, curry powder and salt. Stir until thick.~red^Pukul telur dengan susu. Gaul makaroni dan daging dalam bekas tahan panas. Tuang susu telur dan tabur keju.~Beat the eggs with the milk. Mix the macaroni and beef in an ovenproof dish. Pour over the egg milk and top with cheese.~bowl^Bakar dalam ketuhar 180°C sampai kuning dan telur masak.~Bake in the oven at 180°C until golden and the egg is set.~plate~35
+Mee Jawa Daging|Javanese noodles with beef|ms|daging200 mee300 A halia10 kentang200 tauhu100 tauge50 telur2 limau1|cili1b sup1t stomato3b tjagung1b
+Bee Hoon Sup Utara (Daging)|Northern-style beef vermicelli soup|ms|daging250 beehoon150 B halia20 tauge50 daunbawang10|sup2b rempah
+Kuey Teow Goreng Basah Daging|Wet fried flat noodles with beef|mb|daging200 kt300 bputih10 tauge80 sawi50 telur2|cili1b kicap1b tiram1b
+Laksa Johor|Johor laksa with spaghetti|lk|kembung400 spageti200 A halia10 serai15 santan200 timun100 tauge50|kari2b ukering1b kerisik2b dkesum
+Laksa Penang (Asam Laksa)|Sour fish laksa|lk|kembung400 laksa400 A serai15 timun100 nanas100 pudina10|cili2b belacan1t asam1b bkantan dkesum petis1b
+Laksam|Rice rolls in white fish gravy|lk|kembung400 laksam400 A halia10 santan300 timun100 kpanjang50 tauge50|lada akeping gula1t
+Laksa Lemak|Coconut laksa with prawns|ms|udang200 laksa400 A halia10 serai15 tauhu100 tauge80 telur2 santan200|cili2b ukering2b belacan1t kunyit1t dkesum
+Mee Calong|Noodles with fish balls|ms|bebola150 mee300 B halia10 sawi50 daunbawang10|sup1b
+Bee Hoon Goreng Ikan Bilis|Fried vermicelli with anchovies|mg|bilis40 beehoon150 A sawi80 tauge50|cili1b
+Mee Sanggul Goreng Ikan Bilis|Fried sanggul noodles with anchovies|mg|bilis40 mee300 A sawi50|cili1b kicap1b
+Laksa Kelantan|Kelantan white laksa|lk|kembung400 laksa400 A halia10 santan300 timun100 kpanjang50|lada akeping gula1t
+Mee Goreng Mamak (Gaya Melayu/Telur)|Mamak fried noodles with egg|mg|mee300 A kentang100 tauhu100 tauge50 sawi50 telur2 limau1|cili2b kicap1b stomato1b
+Bee Hoon Goreng Telur Mata|Fried vermicelli with fried egg|mg|beehoon150 A sawi80 telur2|cili1b kcair1b|e+Goreng telur mata sampai masak. Letak atas bee hoon.~Fry the eggs until set. Put them on the vermicelli.~pan
+Kuey Teow Goreng Telur|Fried flat noodles with egg|mg|kt300 bputih10 tauge80 daunbawang10 telur3|cili1b kicap1b
+Mee Maggi Goreng Telur|Fried Maggi noodles with egg|mg|maggi2 B sawi80 telur2|cili1b kicap1b
+Mee Kuah Telur Pecah|Noodles in gravy with egg|mb|mee300 B tomato50 sawi80 telur2|cili1b stomato2b|q3
+Makaroni Goreng Telur|Fried macaroni with egg|mg|makaroni180 B lobakm50 telur3|scili1b stomato2b
+Bee Hoon Sup Telur Pecah|Vermicelli soup with egg|ms|beehoon150 B halia10 sawi80 daunbawang10 telur2|sup1b|p
+#ikan
+=5
+Ikan Masak Lemak Cili Padi|Fish in spicy coconut gravy|ma|F A serai15 cilip15 terung100 santan200|kunyit1t akeping
+Gulai Ikan|Fish gulai|ma|F A halia10 terung100 santan150|kari2b asam1t dkari
+Ikan Sambal Tumis|Fish in chilli sambal|gk|F A|cili3b belacan1t asam1t gula1t
+Singgang Ikan|Clear sour fish soup|su|F A halia10 cilip5|lengkuas1t akeping|n
+Pindang Ikan|Sour spiced fish soup|su|F A halia10 serai15 tomato100 nanas100|cili1b kunyit1t asam1b|n
+Ikan Bakar Air Asam|Grilled fish with tamarind dip|bk|F bmerah30 cilip10 tomato100|kunyit1t asam1b belacan1t gula1t|c
+=6
+Ikan Masak Taucu|Fish in fermented soybean sauce|gk|F B halia15 cilih20|taucu2b gula1t
+Ikan Cencaru Sumbat Sambal|Hardtail fish stuffed with sambal|x|cencaru500 A R|cili2b belacan1t kerisik2b asam1t|r+Kisar bawang merah dan bawang putih. Tumis dengan cili dan belacan sampai wangi.~Blend the shallots and garlic. Fry with the chilli and shrimp paste until it smells good.~red^Masukkan kerisik, asam jawa dan garam. Kacau sampai pekat dan biar sejuk.~Add the kerisik, tamarind and salt. Stir until thick and let it cool.~red^Belah belakang ikan. Sumbat sambal ke dalamnya.~Slit the back of the fish. Fill it with the sambal.~bowl^Goreng ikan dengan api sederhana sampai masak di kedua-dua belah.~Fry the fish on medium heat until cooked on both sides.~pan
+Ikan Percik|Grilled fish in coconut sauce|bk|F A halia10 serai15 santan150|cili1b kunyit1t asam1t gula1t
+Ikan Masak Tiga Rasa|Sweet, sour and spicy fish|gk|F A cilim30|scili2b asam1b sikan1b gula1b
+Ikan Goreng Kunyit|Turmeric fried fish|gr|F|kunyit2t
+Ikan Masak Sambal Hijau|Fish in green chilli sambal|gk|F A cilih100 limau1|
+Ikan Masak Ala Thai|Thai-style fish|gk|F bputih15 cilip10 limau2|sikan2b gula1b
+Sup Ikan Merah|Red snapper soup|su|ikanmerah400 B halia20 tomato100 daunbawang10|lada
+Sup Ikan Siakap|Sea bass soup|su|F B halia20 tomato100 daunbawang10|lada
+Sup Kukus Halia|Steamed ginger fish soup|ku|F halia40 bputih10 daunbawang10|kcair1b lada|w
+Sup Ikan Bening|Clear fish soup|su|F bmerah30 halia15 serai15 tomato100 limau1|lada|n
+Sup Ikan Kobis|Fish and cabbage soup|su|F B halia10 kobis150 lobakm50|lada
+#telur
+Sambal Tumis Telur|Eggs in chilli sambal|ma|E A|cili3b belacan1t asam1t gula1t
+Telur Masak Lemak Cili Api|Eggs in spicy coconut gravy|ma|E A serai15 cilip15 kentang100 santan200|kunyit1t
+Telur Masak Kicap / Sambal Kicap|Eggs in sweet soy sauce|ma|E B cilip10|kicap3b
+Kerutuk Telur & Kentang|Kerutuk eggs and potatoes|ma|E A halia10 kentang200 santan200|kerutuk3b kerisik2b
+Kurma Telur|Egg korma|ma|E B halia10 kentang200 santan150|kurma2b rempah
+Telur Bungkus|Stuffed omelette|x|telur4 ayam100 B lobakm50 benggala50 R|tiram1b lada|r+Potong ayam dan sayur kecil-kecil.~Cut the chicken and vegetables into small pieces.~bowl^Tumis bawang, masukkan ayam dan kacau sampai masak betul. Masukkan sayur, sos tiram dan lada.~Fry the onion and garlic, add the chicken and stir until cooked through. Add the vegetables, oyster sauce and pepper.~pan^Pukul telur. Dadar nipis dalam kuali, letak inti di tengah dan lipat.~Beat the eggs. Make a thin omelette, put the filling in the middle and fold.~pan
+Telur Bistik|Eggs in bistik sauce|tm|telur4 B tomato100|kicap2b tiram1b hitam1t
+Telur Mata Bertaucu / Manis Masam|Fried eggs in sweet and sour soybean sauce|tm|telur4 B|taucu1b stomato2b gula1t
+Kacang Pool|Spiced broad beans with bread|x|ful400 cincang150 B tomato100 telur2 roti200 limau1|jintan1t ketumbar1t paprika1t|+Lenyek separuh kacang. Hiris bawang dan tomato.~Mash half of the beans. Slice the onion and tomato.~bowl^Tumis bawang. Masukkan daging cincang dan kacau sampai masak.~Fry the onion and garlic. Add the minced beef and stir until cooked.~pan^Masukkan rempah, tomato, kacang dan {c1} air. Masak sampai pekat.~Add the spices, tomato, beans and {c1} of water. Cook until thick.~pot~15^Goreng telur sampai masak. Bakar roti.~Fry the eggs until set. Toast the bread.~pan^Letak telur atas kacang. Perah limau dan makan dengan roti.~Put the eggs on the beans. Squeeze lime over and eat with the bread.~plate
+#udang
+Sambal Tumis Udang|Prawns in chilli sambal|ma|P A|cili3b belacan1t asam1t gula1t
+Udang Masak Lemak Cili Api|Prawns in spicy coconut gravy|ma|P A serai15 cilip15 santan200|kunyit1t akeping
+Udang Masak Kerisik|Prawns with toasted coconut|ma|P A halia10 serai15 santan150|cili1b kunyit1t kerisik3b
+Udang Goreng Kunyit|Turmeric fried prawns|ca|P B kpanjang80|kunyit2t
+Nasi Goreng Udang|Prawn fried rice|ng|A udang200 telur2 lobakm50|cili1b kcair1b
+#cina
+Beef Lanzhou Noodle|Lanzhou beef noodle soup~Mee sup daging Lanzhou|ms|daging250 ramen300 bputih10 halia15 lobakp150 daunbawang10|rempah cili1b kcair1b
+Hainanese Chicken Rice|Poached chicken with fragrant rice~Nasi ayam Hainan|x|C beras150 halia20 bputih20 timun200|kcair2b bijan1t|+Didihkan {c5} air dengan separuh halia dan sedikit garam.~Boil {c5} of water with half the ginger and a little salt.~pot^Masukkan ayam. Tutup dan masak dengan api paling kecil.~Add the chicken. Cover and cook on the lowest heat.~pot~30^Angkat ayam. Rendam sekejap dalam air ais supaya kulit licin. Simpan air rebusan.~Take out the chicken. Dip it briefly in iced water for smooth skin. Keep the stock.~bowl^Cincang bawang putih dan baki halia. Tumis sampai wangi. Masukkan beras yang sudah dibasuh dan kacau.~Chop the garlic and the rest of the ginger. Fry until they smell good. Add the washed rice and stir.~onion^Pindahkan beras ke periuk nasi. Masak dengan {c1} air rebusan ayam.~Move the rice to the rice cooker. Cook it with {c1} of the chicken stock.~rice^Campur kicap cair, minyak bijan dan 2 sudu besar air rebusan.~Mix the light soy sauce, sesame oil and 2 tablespoons of the stock.~bowl^Potong ayam dan timun. Tuang sos atas ayam. Hidangkan baki air rebusan sebagai sup.~Cut the chicken and cucumber. Pour the sauce over the chicken. Serve the rest of the stock as soup.~plate
+Kung Pao Chicken|Chicken with dried chilli and peanuts~Ayam cili kering dan kacang|ca|ayam400 B benggala100 kacang40|ckering1b kcair1b tiram1b cuka1t gula1t tjagung1t|h
+Ikan Siakap Stim Halia & Kicap|Steamed sea bass with ginger and soy|ku|F halia30 daunbawang15 cilim10|kcair2b bijan1t
+Chilli Crab|Crab in chilli tomato sauce~Ketam masak cili|ma|ketam800 A halia15 telur1|cili2b stomato4b scili2b cuka1t gula1b tjagung1b
+Black Pepper Crab|Crab in black pepper sauce~Ketam lada hitam|ma|ketam800 B mentega30|hitam2b tiram2b kicap1b
+Lemon Chicken|Crispy chicken in lemon sauce~Ayam sos lemon|gk|ayam400 tepung60 lemon1|kcair1t gula2b tjagung1b
+Fishball Soup & Mushroom|Fish ball and mushroom soup~Sup bebola ikan dan cendawan|su|bebola250 bputih10 cendawan100 sawi80 daunbawang10|lada
+Tauhu Jepun Sos Tiram & Cendawan|Egg tofu with oyster sauce and mushroom|gk|tjepun300 bputih10 cendawan100 lobakm50|tiram2b tjagung1b
+Beef Hor Fun|Flat noodles in beef gravy~Kuey teow kuah daging|mb|daging200 kt300 bputih10 halia10 sawi80 telur1|tiram1b kcair1b tjagung1b
+Bubur Chicken Cantonese|Cantonese chicken porridge~Bubur ayam Kantonis|x|ayam300 beras120 halia20 daunbawang10|kcair1b bijan1t lada|s+Basuh beras. Hiris halia nipis-nipis.~Wash the rice. Slice the ginger thinly.~bowl^Masukkan beras, ayam, halia dan {c7} air. Masak dengan api kecil. Kacau selalu.~Put in the rice, chicken, ginger and {c7} of water. Cook on low heat. Stir often.~pot~45^Angkat ayam dan carik kecil-kecil. Buang tulang. Masukkan semula.~Take out the chicken and shred it. Remove the bones. Put it back.~bowl^Masukkan kicap cair, minyak bijan, lada dan garam. Tabur daun bawang.~Add the light soy sauce, sesame oil, pepper and salt. Top with spring onion.~pot
+Prawn Nestum (Butter Prawns)|Butter prawns with crispy cereal~Udang mentega nestum|x|P telur1 tepung40 nestum60 mentega30 cilip5 R|dkari gula1t|r+Kupas udang dan buang uratnya.~Peel the prawns and remove the vein.~bowl^Gaul udang dengan telur, tepung dan garam.~Mix the prawns with the egg, flour and salt.~bowl^Goreng udang sampai masak dan garing. Angkat.~Fry the prawns until cooked and crisp. Take them out.~pan^Cairkan mentega. Tumis cili padi dan daun kari sampai wangi.~Melt the butter. Fry the chilli and curry leaves until they smell good.~onion^Masukkan nestum dan gula. Kacau dengan api kecil sampai garing. Masukkan udang dan gaul.~Add the cereal and sugar. Stir on low heat until crisp. Add the prawns and mix.~pan
+Wantan Goreng / Sup Wantan Chicken|Chicken wontons, fried or in soup~Wantan ayam, goreng atau sup|x|ayam250 wantan150 bputih5 halia5 daunbawang10 sawi80|kcair1b bijan1t lada|+Cincang ayam. Gaul dengan bawang putih, halia, daun bawang, kicap cair, minyak bijan dan lada.~Mince the chicken. Mix with the garlic, ginger, spring onion, soy sauce, sesame oil and pepper.~bowl^Letak sedikit inti atas kulit wantan. Basahkan tepi dan lipat.~Put a little filling on each wonton skin. Wet the edges and fold.~plate^Untuk sup: didihkan {c4} air dengan garam. Masukkan wantan dan sawi. Masak sampai inti masak.~For soup: boil {c4} of water with salt. Add the wontons and greens. Cook until the filling is done.~pot~8^Untuk goreng: goreng wantan dengan api sederhana sampai kuning dan inti masak.~For fried: fry the wontons on medium heat until golden and the filling is cooked.~pan
+#thai
+Tom Yam Campur|Mixed tom yam soup|x|ayam200 udang150 sotong100 bbesar50 serai15 cendawan80 tomato100 limau2 R|tomyam2b dlimau sikan1b|rs+Kupas udang dan buang uratnya. Potong ayam dan sotong.~Peel the prawns and remove the vein. Cut the chicken and squid.~bowl^Potong bawang besar, cendawan dan tomato. Ketuk serai.~Cut the onions, mushrooms and tomatoes. Crush the lemongrass.~bowl^Didihkan {c5} air dengan serai, daun limau purut dan pes tom yam.~Boil {c5} of water with the lemongrass, kaffir lime leaves and tom yam paste.~pot^Masukkan ayam. Tutup, api kecil.~Add the chicken. Cover, low heat.~pot~12^Masukkan bawang besar, cendawan dan tomato.~Add the onions, mushrooms and tomatoes.~pot~5^Masukkan udang dan sotong. Masak sampai udang merah dan sotong putih.~Add the prawns and squid. Cook until the prawns are pink and the squid is white.~pot~4^Masukkan sos ikan. Perah limau nipis. Rasa dahulu sebelum tambah garam.~Add the fish sauce. Squeeze in the lime. Taste before adding salt.~red
+Green Curry Chicken|Thai green curry chicken~Kari hijau ayam|ma|ayam400 terung100 kpanjang50 selasih10 santan250|phijau3b dlimau sikan1b gmelaka1t
+Beef Red Curry|Thai red curry beef~Kari merah daging|ma|D terung100 kpanjang50 selasih10 santan250|pmerah3b dlimau sikan1b gmelaka1t
+Pad Thai Prawn|Thai fried noodles with prawns~Mee goreng Thai dengan udang|mg|udang200 kt300 bmerah30 tauhu100 tauge100 kacang30 telur2 limau1|asam1b sikan1b gula1b
+Chicken Pandan Goreng|Fried chicken in pandan leaves~Ayam goreng daun pandan|x|ayam400 bputih10 halia10 R|tiram1b kicap1b bijan1t pandan|r+Kisar bawang putih dan halia. Gaul dengan ayam, sos tiram, kicap dan minyak bijan. Simpan dalam peti sejuk.~Blend the garlic and ginger. Mix with the chicken, oyster sauce, soy sauce and sesame oil. Keep in the fridge.~bowl~30^Bungkus setiap ketul ayam dengan daun pandan.~Wrap each piece of chicken in a pandan leaf.~bowl^Goreng dengan api sederhana sampai ayam masak sampai ke dalam.~Fry on medium heat until the chicken is cooked through.~pan~15
+Beef Harimau Menangis (Suea Rong Hai)|Grilled beef with spicy lime dip~Daging bakar cicah limau pedas|bk|D bmerah20 cilim10 limau2|ckering1t sikan2b gula1t|c
+Ikan Siakap Stim Limau|Steamed sea bass with lime|ku|F bputih20 cilip10 limau3|sikan2b gula1t
+Ikan Siakap Tiga Rasa|Sweet, sour and spicy sea bass|gk|F A cilim30 nanas100|scili2b asam1b sikan1b gula1b
+=@Nasi Goreng Nanas
+Basil Minced Chicken/Beef|Minced meat with basil~Daging cincang daun selasih|ca|cincang300 bputih15 cilip10 kpanjang50 selasih15|tiram1b sikan1t kicap1t
+Sup Ekor Ala Thai|Thai-style oxtail soup|su|ekor600 B serai15 cilip10 tomato100 limau2|lengkuas1t dlimau sikan1b
+Kengsom Ikan Siakap|Thai sour fish curry~Kari masam ikan siakap|su|F A kobis100 kpanjang80|cili2b kunyit1t belacan1t asam2b sikan1b|n
+Kari Massaman Beef|Massaman beef curry~Kari Massaman daging|ma|D B kentang200 kacang30 santan250|pmassaman3b kmanis asam1t gmelaka1t
+Laksa Thai (Khanom Chin)|Thai fish curry noodles~Laksa Thai|lk|kembung300 beehoon150 A santan300 kpanjang50 tauge50 selasih10|pmerah2b sikan1b
+#india
+Nasi Briyani Gam Chicken / Mutton|Layered chicken biryani~Nasi briyani gam ayam|x|C basmati200 bbesar150 bputih10 halia10 tomato50 yogurt100|briyani3b rempah|+Gaul ayam dengan yogurt, rempah briyani dan garam. Simpan dalam peti sejuk.~Mix the chicken with the yoghurt, biryani spice and salt. Keep in the fridge.~bowl~30^Tumis bawang besar, bawang putih, halia dan rempah sampai kuning.~Fry the onion, garlic, ginger and whole spices until golden.~onion^Masukkan ayam, tomato dan {c0.5} air. Tutup dan masak.~Add the chicken, tomato and {c0.5} of water. Cover and cook.~pot~25^Basuh beras basmati. Rebus dalam air bergaram sampai separuh masak. Toskan.~Wash the basmati rice. Boil in salted water until half cooked. Drain.~pot~6^Letak nasi atas ayam. Tutup rapat dan masak dengan api paling kecil.~Put the rice over the chicken. Cover tightly and cook on the lowest heat.~pot~20
+Butter Chicken|Chicken in buttery tomato sauce~Ayam mentega India|x|ayam400 B R halia10 tomato200 mentega30 yogurt50 susu100|gmasala1b paprika1t gula1t|r+Potong ayam kecil-kecil. Gaul dengan yogurt, serbuk paprika, separuh garam masala dan garam. Simpan dalam peti sejuk.~Cut the chicken into small pieces. Mix with the yoghurt, paprika, half the garam masala and salt. Keep in the fridge.~bowl~30^Kisar tomato, bawang besar, bawang putih dan halia.~Blend the tomatoes, onions, garlic and ginger.~bowl^Panaskan minyak dan separuh mentega. Goreng ayam sampai kuning. Angkat.~Heat the oil and half the butter. Fry the chicken until golden. Take out.~pan^Masukkan baki mentega, bahan kisar dan baki garam masala. Masak sampai pekat.~Add the rest of the butter, the blended mix and the rest of the garam masala. Cook until thick.~red~12^Masukkan ayam dan {c0.5} air. Tutup, api kecil.~Add the chicken and {c0.5} of water. Cover, low heat.~pot~12^Masukkan susu cair, gula dan garam. Kacau perlahan dengan api kecil.~Add the evaporated milk, sugar and salt. Stir gently on low heat.~red~3
+Mutton Masala|Spiced mutton~Kambing masala|ma|kambing400 B halia10 tomato100 yogurt50|gmasala2b kari1b
+#korea
+Beef Bulgogi|Sweet soy beef~Daging manis Korea|x|D B R lobakm50 daunbawang10|kcair3b gula1b bijan1b lada|r+Potong daging lembu nipis-nipis. Cincang bawang putih.~Cut the beef thinly. Chop the garlic.~bowl^Gaul daging dengan bawang putih, kicap cair, gula, minyak bijan dan lada. Simpan dalam peti sejuk.~Mix the beef with the garlic, light soy sauce, sugar, sesame oil and pepper. Keep in the fridge.~bowl~30^Hiris bawang besar dan lobak merah nipis-nipis.~Slice the onions and carrot thinly.~bowl^Panaskan minyak, api sederhana. Masukkan daging. Kacau sampai masak betul.~Heat the oil on medium. Add the beef. Stir until fully cooked.~pan^Masukkan bawang besar dan lobak merah. Kacau sampai lembut.~Add the onions and carrot. Stir until soft.~pan~5^Tabur daun bawang.~Sprinkle the spring onion on top.~plate
+Chicken Dakgalbi|Spicy chicken with rice cakes~Ayam pedas Korea|ca|ayam400 B kobis150 ttk150|gochujang2b gochugaru1b kcair1b gula1b
+Bibimbap|Rice bowl with beef and vegetables~Nasi campur Korea|x|daging150 beras200 bputih5 bayam100 lobakm80 tauge80 cendawan50 telur2|gochujang2b kcair1b bijan1b|r+Hiris daging, lobak dan cendawan nipis-nipis.~Slice the beef, carrot and mushrooms thinly.~bowl^Celur bayam dan tauge. Toskan dan gaul dengan sedikit minyak bijan.~Blanch the spinach and bean sprouts. Drain and mix with a little sesame oil.~pot^Tumis bawang putih dan daging dengan kicap cair sampai masak. Tumis lobak dan cendawan.~Fry the garlic and beef with the soy sauce until cooked. Fry the carrot and mushrooms.~pan^Goreng telur sampai masak.~Fry the eggs until set.~pan^Letak semua atas nasi. Tambah gochujang dan gaul.~Put everything on the rice. Add the gochujang and mix.~plate
+Tteokbokki|Spicy rice cakes~Kuih beras pedas Korea|x|ttk400 bebola100 daunbawang20 telur2|gochujang2b kcair1t gula1b|+Rebus telur sampai keras. Kupas kulitnya.~Boil the eggs until hard. Peel them.~pot~10^Didihkan {c2} air. Masukkan gochujang, kicap cair dan gula. Kacau.~Boil {c2} of water. Add the gochujang, soy sauce and sugar. Stir.~red^Masukkan kuih beras dan bebola ikan. Kacau selalu sampai lembut dan kuah pekat.~Add the rice cakes and fish balls. Stir often until soft and the sauce is thick.~red~10^Masukkan telur dan daun bawang. Potong kuih beras kecil-kecil supaya senang ditelan.~Add the eggs and spring onion. Cut the rice cakes small so they are easy to swallow.~plate
+Korea Fried Chicken|Crispy chicken in spicy sauce~Ayam goreng Korea|gk|C bputih10 tepung80|gochujang2b stomato1b kcair1b gula2b
+Kimchi Jjigae (Tuna/Chicken)|Kimchi stew with tuna~Sup kimchi tuna|x|tuna150 bbesar50 kimchi250 tauhu200 daunbawang10 R|minyak1b gochugaru1t kcair1t|rs+Potong kimchi, bawang besar dan tauhu. Toskan tuna.~Cut the kimchi, onions and tofu. Drain the tuna.~bowl^Panaskan minyak, api sederhana. Tumis bawang besar dan kimchi sampai lembut.~Heat the oil on medium. Fry the onions and kimchi until soft.~onion~5^Masukkan serbuk cili Korea dan {c3} air. Tutup, api kecil.~Add the Korean chilli flakes and {c3} of water. Cover, low heat.~pot~15^Masukkan tauhu, tuna dan kicap cair. Rasa dahulu sebelum tambah garam.~Add the tofu, tuna and light soy sauce. Taste before adding salt.~red~5^Tabur daun bawang.~Sprinkle the spring onion on top.~plate
+Sundubu Jjigae (Seaweed Soup)|Soft tofu and seaweed stew~Sup tauhu lembut dan rumpai laut|su|tauhu350 bputih10 bbesar50 cendawan80 rumpair5 daunbawang10 telur2|gochugaru1b kcair1b bijan1t
+Japchae (Vegetable & Meat Stir-Fried Glass Noodles)|Stir-fried glass noodles~Suhun goreng Korea|mg|daging150 suhun200 bbesar100 bputih5 lobakm50 bayam80 cendawan50|kcair2b gula1b bijan1b
+Kimbap (Seaweed Rice Rolls)|Seaweed rice rolls~Nasi gulung rumpai laut|x|tuna100 beras250 nori3 telur2 lobakm80 timun100 bayam80|bijan1b|r+Gaul nasi dengan minyak bijan dan garam. Biar suam.~Mix the rice with the sesame oil and salt. Let it cool a little.~rice^Dadar telur dan potong panjang. Tumis lobak. Celur bayam. Potong timun panjang.~Make an omelette and cut into strips. Fry the carrot. Blanch the spinach. Cut the cucumber into strips.~pan^Ratakan nasi atas rumpai laut. Susun telur, sayur dan tuna. Gulung ketat.~Spread the rice on the seaweed. Lay the egg, vegetables and tuna on top. Roll tightly.~plate^Potong kecil dengan pisau basah. Makan pada hari yang sama.~Cut small with a wet knife. Eat on the same day.~plate
+Samgyetang (Ginseng Chicken Soup)|Ginseng chicken soup~Sup ayam ginseng|x|ayam800 beras80 bputih20 halia10 daunbawang10|ginseng lada|s+Basuh beras dan rendam.~Wash the rice and soak it.~bowl~30^Masukkan beras dan bawang putih ke dalam perut ayam. Tutup dengan lidi.~Put the rice and garlic inside the chicken. Close it with a skewer.~bowl^Masukkan ayam, halia, ginseng dan {c7} air. Tutup, api kecil.~Put in the chicken, ginger, ginseng and {c7} of water. Cover, low heat.~pot~75^Masukkan garam, lada dan daun bawang. Buang lidi sebelum makan.~Add salt, pepper and spring onion. Remove the skewer before eating.~pot
+Jajangmyeon (Halal Black Bean Sauce Noodles)|Black bean sauce noodles~Mee sos kacang hitam|mb|daging200 ramen300 bbesar150 kentang100 kobis80 timun50|jjajang3b gula1t tjagung1b
+Jjamppong (Spicy Seafood Noodle Soup)|Spicy seafood noodle soup~Mee sup makanan laut pedas|ms|udang150 sotong150 ramen300 B kobis100 lobakm50 daunbawang10|gochugaru2b kcair1b
+Miyeok-guk (Beef Seaweed Soup)|Beef and seaweed soup~Sup daging rumpai laut|x|daging200 bputih10 rumpair15 R|kcair1b bijan1b|rs+Rendam rumpai laut dalam air sampai lembut. Toskan dan potong kecil supaya senang ditelan.~Soak the seaweed in water until soft. Drain and cut small so it is easy to swallow.~bowl~15^Potong daging lembu nipis-nipis. Cincang bawang putih.~Cut the beef thinly. Chop the garlic.~bowl^Panaskan minyak bijan dalam periuk. Tumis bawang putih dan daging sampai daging tidak merah.~Heat the sesame oil in a pot. Fry the garlic and beef until the beef is no longer red.~pan^Masukkan rumpai laut dan {c6} air. Tutup, api kecil.~Add the seaweed and {c6} of water. Cover, low heat.~pot~40^Masukkan kicap cair dan garam. Rasa dan ubah ikut suka.~Add the light soy sauce and salt. Taste and adjust.~red
+Galbitang (Beef Short Rib Soup)|Beef short rib soup~Sup rusuk daging|su|rusuk600 bputih15 bbesar50 lobakp200 daunbawang10|kcair1b lada
+#jepun
+Chicken Teriyaki Don|Sweet soy chicken rice bowl~Nasi ayam teriyaki|ca|ayam400 bputih5 halia10 daunbawang10|kcair3b gula2b
+Gyudon (Beef Rice Bowl)|Beef rice bowl~Nasi daging Jepun|ca|D bbesar150 halia10|kcair3b gula1b dashi
+Chicken Katsu Curry Rice|Crumbed chicken with Japanese curry~Ayam rangup kari Jepun|x|ayam400 tepung40 telur1 sroti60 bbesar100 kentang150 lobakm80 R|rouxkari|r+Potong bawang, kentang dan lobak. Tumis bawang, masukkan sayur dan {c2} air. Masak sampai lembut.~Cut the onion, potatoes and carrot. Fry the onion, add the vegetables and {c2} of water. Cook until soft.~pot~15^Masukkan kiub kari Jepun. Kacau sampai pekat.~Add the Japanese curry cubes. Stir until thick.~red^Salut ayam dengan tepung, telur dan serbuk roti.~Coat the chicken with flour, egg and breadcrumbs.~bowl^Goreng dengan api sederhana sampai kuning dan ayam masak.~Fry on medium heat until golden and the chicken is cooked.~pan~12^Potong ayam. Letak atas nasi dan tuang kari.~Cut the chicken. Put it on the rice and pour over the curry.~plate
+Prawn & Vegetable Tempura|Crispy battered prawns and vegetables~Udang dan sayur goreng tepung|x|udang200 terung100 lobakm60 tepung120 telur1 R|kcair2b dashi|r+Bersihkan udang dan lap kering. Hiris terung dan lobak.~Clean the prawns and pat dry. Slice the brinjal and carrot.~bowl^Gaul tepung, telur dan {c0.5} air sejuk. Jangan kacau lama.~Mix the flour, egg and {c0.5} of cold water. Do not over-mix.~bowl^Celup udang dan sayur dalam tepung. Goreng sampai garing dan masak.~Dip the prawns and vegetables in the batter. Fry until crisp and cooked.~pan^Campur kicap cair, dashi dan sedikit air panas untuk pencicah.~Mix the soy sauce, dashi and a little hot water for the dip.~bowl
+Ramen Chicken Miso / Shoyu Halal|Chicken ramen, miso or soy~Ramen ayam miso atau kicap|ms|ayam300 ramen300 bputih10 halia10 cendawan50 sawi80 daunbawang10 telur2|miso3b kcair1b bijan1t
+Salmon Sashimi & Nigiri Sushi|Raw salmon and sushi~Salmon mentah dan sushi|x|salmon250 berasjepun150 timun100|cuka2b gula1b kcair2b|!0+PENTING: ini ikan mentah. Warga emas, ibu mengandung dan orang yang kurang sihat patut elakkan, atau masak salmon dahulu.~IMPORTANT: this is raw fish. Older people, pregnant women and anyone unwell should avoid it, or cook the salmon first.~bowl^Guna salmon gred sashimi sahaja. Simpan dalam peti sejuk sampai masa makan.~Use sashimi-grade salmon only. Keep it in the fridge until you eat.~bowl^Masak beras Jepun. Gaul dengan cuka, gula dan garam. Biar sejuk.~Cook the Japanese rice. Mix with the vinegar, sugar and salt. Let it cool.~rice^Hiris salmon dan timun dengan pisau bersih. Kepal nasi dan letak salmon di atas.~Slice the salmon and cucumber with a clean knife. Shape the rice and put salmon on top.~plate^Makan segera dengan kicap cair. Buang lebihan.~Eat straight away with the soy sauce. Throw away any leftovers.~plate
+Beef Yakiniku (Japanese-Style Grilled Beef)|Japanese grilled beef~Daging bakar Jepun|bk|D bputih10 kobis100|kcair2b gula1b bijan1b
+Udon Sup Beef / Tempura Udon|Udon noodle soup with beef~Udon sup daging|ms|daging200 udon400 bbesar50 cendawan50 daunbawang10|dashi kcair2b gula1t|t10
+Saba Shioyaki (Salt-Grilled Mackerel)|Salt-grilled mackerel~Ikan saba bakar garam|bk|saba400 lobakp100 lemon1|
+Karaage (Japanese Crispy Fried Chicken)|Japanese fried chicken~Ayam goreng rangup Jepun|gr|ayam400 bputih5 halia10 tepung60|kcair2b
+#arab
+Kebab Chicken / Beef (Doner / Shish)|Chicken kebab with pita~Kebab ayam|bk|ayam400 bputih10 yogurt80 pita4 salad1 tomato100 lemon1|arab1b paprika1t|-
+Chicken Shawarma Wrap|Spiced chicken wrap~Ayam shawarma balut|bk|ayam400 bputih10 yogurt80 pita4 kobis80 timun100 tomato100 lemon1|arab1b jintan1t|-
+Nasi Mandy Chicken / Mutton|Mandy rice with chicken~Nasi mandy ayam|x|C basmati200 bbesar100 bputih10 kismis20|arab2b rempah|+Gaul ayam dengan rempah Arab dan garam. Simpan dalam peti sejuk.~Mix the chicken with the Arab spice and salt. Keep in the fridge.~bowl~30^Tumis bawang dan rempah. Masukkan ayam dan {c4} air. Masak sampai ayam lembut. Angkat ayam dan simpan air rebusan.~Fry the onion, garlic and whole spices. Add the chicken and {c4} of water. Cook until tender. Take out the chicken and keep the stock.~pot~35^Basuh beras basmati. Masak dengan {c2} air rebusan itu. Tabur kismis.~Wash the basmati rice. Cook it in {c2} of that stock. Top with raisins.~rice~20^Bakar ayam dalam ketuhar atau kuali sampai kulit kuning. Letak atas nasi.~Brown the chicken in the oven or a pan. Put it on the rice.~pan~10
+Nasi Kabsah / Nasi Maqluba|Spiced rice with chicken and vegetables~Nasi Arab dengan ayam dan sayur|x|C basmati200 bbesar100 bputih10 tomato100 terung150 lobakm80|arab2b rempah stomato1b|+Hiris terung dan lobak. Goreng sampai kuning. Angkat.~Slice the brinjal and carrot. Fry until golden. Take them out.~pan^Tumis bawang dan rempah. Masukkan tomato, sos tomato, ayam dan {c4} air. Tutup dan masak.~Fry the onion, garlic and spices. Add the tomato, tomato sauce, chicken and {c4} of water. Cover and cook.~pot~35^Angkat ayam. Tinggalkan {c2} air rebusan. Masukkan beras yang sudah dibasuh, sayur dan garam. Tutup, api kecil.~Take out the chicken. Leave {c2} of stock in the pot. Add the washed rice, vegetables and salt. Cover, low heat.~pot~20^Letak ayam atas nasi.~Put the chicken on the rice.~plate
+Hummus dengan Roti Pita|Chickpea dip with pita bread|x|kuda150 bputih5 lemon1 pita2|tahini3b jintan1t zaitun2b|+Rendam kacang kuda dalam air semalaman. Toskan.~Soak the chickpeas in water overnight. Drain.~bowl^Rebus kacang kuda sampai lembut betul.~Boil the chickpeas until very soft.~pot~60^Kisar kacang, tahini, bawang putih, jus lemon, jintan dan garam. Tambah sedikit air sampai halus.~Blend the chickpeas, tahini, garlic, lemon juice, cumin and salt. Add a little water until smooth.~bowl^Tuang minyak zaitun di atas. Makan dengan roti pita yang dipanaskan.~Pour the olive oil on top. Eat with warm pita bread.~plate
+Shakshuka (Boiled Eggs in Spiced Tomato Sauce)|Eggs in spiced tomato sauce~Telur dalam sos tomato berempah|x|telur4 tomato300 B benggala100 pita2|paprika1t jintan1t stomato2b|+Potong bawang, lada benggala dan tomato kecil-kecil.~Cut the onion, garlic, capsicum and tomatoes into small pieces.~bowl^Tumis bawang dan lada benggala sampai lembut. Masukkan paprika dan jintan.~Fry the onion, garlic and capsicum until soft. Add the paprika and cumin.~onion^Masukkan tomato, sos tomato dan garam. Masak sampai pekat.~Add the tomatoes, tomato sauce and salt. Cook until thick.~red~15^Pecahkan telur ke dalam sos. Tutup sampai telur masak keras. Makan dengan roti pita.~Crack the eggs into the sauce. Cover until the eggs are fully set. Eat with pita bread.~red~8
+Tabouleh (Parsley & Bulgur Salad)|Parsley and bulgur salad~Salad parsli dan bulgur|x|bulgur80 parsli80 pudina10 tomato150 timun100 lemon1|zaitun2b|0+Rendam bulgur dalam air panas sampai lembut. Toskan.~Soak the bulgur in hot water until soft. Drain.~bowl~20^Basuh semua sayur. Potong parsli, pudina, tomato dan timun halus-halus.~Wash all the vegetables. Chop the parsley, mint, tomato and cucumber finely.~bowl^Gaul semua dengan jus lemon, minyak zaitun dan garam.~Mix everything with the lemon juice, olive oil and salt.~bowl
+Fattoush (Vegetable Salad & Crispy Toast)|Vegetable salad with crispy bread~Salad sayur dan roti rangup|x|salad1 tomato150 timun150 pudina10 lemon1 pita2|zaitun2b|+Basuh dan potong semua sayur.~Wash and cut all the vegetables.~bowl^Bakar roti pita sampai garing. Patah kecil-kecil.~Toast the pita bread until crisp. Break into small pieces.~pan^Gaul sayur dengan jus lemon, minyak zaitun dan garam. Tabur roti di atas.~Mix the vegetables with the lemon juice, olive oil and salt. Top with the bread.~bowl
+Moussaka (Eggplant & Minced Meat Casserole)|Baked brinjal and minced beef~Terung dan daging cincang bakar|x|cincang250 terung300 B tomato200 susu150 tepung20 mentega20 keju50|kmanis lada|+Hiris terung. Goreng sampai lembut. Angkat.~Slice the brinjal. Fry until soft. Take it out.~pan^Tumis bawang. Masukkan daging cincang, tomato, kayu manis dan garam. Kacau sampai daging masak dan pekat.~Fry the onion and garlic. Add the minced beef, tomato, cinnamon and salt. Stir until cooked and thick.~red~15^Cairkan mentega, masukkan tepung dan susu. Kacau sampai pekat.~Melt the butter, add the flour and milk. Stir until thick.~pot^Susun terung dan daging dalam bekas tahan panas. Tuang sos putih dan tabur keju. Bakar pada 180°C.~Layer the brinjal and beef in an ovenproof dish. Pour over the white sauce and top with cheese. Bake at 180°C.~plate~30
+Kofta Mutton Bakar|Grilled minced mutton~Kofta kambing bakar|x|kambing300 bbesar50 bputih10 parsli10 R|jintan1t ketumbar1t kmanis lada|r+Cincang kambing, bawang dan parsli halus-halus. Gaul dengan rempah dan garam.~Mince the mutton, onion, garlic and parsley finely. Mix with the spices and salt.~bowl^Bentukkan panjang atau bulat.~Shape into long or round pieces.~bowl^Bakar dalam kuali atau ketuhar. Balikkan sampai masak sampai ke dalam.~Grill in a pan or the oven. Turn until cooked through.~pan~15
+Paella Makanan Laut Halal|Spanish seafood rice~Nasi makanan laut Sepanyol|x|udang150 sotong150 beras200 B tomato100 benggala100 lemon1|paprika1t kunyit1t zaitun2b|+Kupas udang dan buang uratnya. Potong sotong.~Peel the prawns and remove the vein. Cut the squid.~bowl^Potong dan tumis bawang dan lada benggala dengan minyak zaitun.~Cut the onion, garlic and capsicum. Fry in the olive oil.~onion^Masukkan tomato, paprika, kunyit, garam dan beras. Kacau.~Add the tomato, paprika, turmeric, salt and rice. Stir.~red^Masukkan {c3} air. Masak dengan api kecil tanpa mengacau.~Add {c3} of water. Cook on low heat without stirring.~pan~18^Letak udang dan sotong di atas. Tutup sampai masak. Perah lemon.~Put the prawns and squid on top. Cover until cooked. Squeeze lemon over.~pot~8
+Ikan Bakar Sos Lemon & Herba|Grilled fish with lemon herb sauce|x|F bputih10 mentega30 parsli10 lemon1 R|lada zaitun1b|r+Lap ikan sampai kering. Sapu minyak zaitun, garam dan lada.~Pat the fish dry. Rub with olive oil, salt and pepper.~bowl^Bakar ikan dalam kuali atau ketuhar. Balikkan sampai masak.~Grill the fish in a pan or the oven. Turn until cooked.~pan~15^Cairkan mentega. Masukkan bawang putih, parsli dan jus lemon. Tuang atas ikan.~Melt the butter. Add the garlic, parsley and lemon juice. Pour over the fish.~pan
+Dolma (Rice-Stuffed Grape Leaves)|Grape leaves stuffed with rice~Daun anggur berinti nasi|x|cincang150 danggur150 beras120 bbesar100 parsli10 lemon1|kmanis zaitun2b|+Bilas daun anggur. Basuh beras.~Rinse the grape leaves. Wash the rice.~bowl^Gaul beras, daging cincang, bawang cincang, parsli, kayu manis dan garam.~Mix the rice, minced beef, chopped onion, parsley, cinnamon and salt.~bowl^Letak sedikit inti atas daun. Lipat dan gulung.~Put a little filling on each leaf. Fold and roll.~plate^Susun rapat dalam periuk. Masukkan {c3} air, jus lemon dan minyak zaitun. Tutup, api kecil.~Pack closely in a pot. Add {c3} of water, the lemon juice and olive oil. Cover, low heat.~pot~50
+`);
+const LAST={ayam:["Pastikan ayam masak sampai ke dalam, tiada warna merah jambu. TUTUP API. Sedia untuk makan!","Check the chicken is cooked through, with no pink inside. TURN OFF THE STOVE. Ready to eat!","plate"],
+ ikan:["Pastikan ikan masak sampai ke tulang. TUTUP API. Hati-hati tulang.","Check the fish is cooked to the bone. TURN OFF THE STOVE. Watch out for bones.","plate"],
+ meat:["Pastikan daging masak dan lembut, tiada warna merah. TUTUP API. Sedia untuk makan!","Check the meat is cooked and tender, with no red inside. TURN OFF THE STOVE. Ready to eat!","plate"],
+ prawn:["Pastikan makanan laut masak betul dan isinya putih. TUTUP API. Sedia untuk makan!","Check the seafood is fully cooked and white inside. TURN OFF THE STOVE. Ready to eat!","plate"],
+ cold:["Sedia untuk makan!","Ready to eat!","plate"],
+ def:["TUTUP API. Sedia untuk makan!","TURN OFF THE STOVE. Ready to eat!","plate"]};
+const DM=new Map(DISH.map(d=>[d.id,d])),dish=id=>DM.get(id);
+const mainOf=d=>Object.keys(d.ing).find(k=>ING[k].main);
+const KIND={ayam:"ayam",ikan:"ikan",ikanmerah:"ikan",cencaru:"ikan",kembung:"ikan",saba:"ikan",daging:"meat",kambing:"meat",ekor:"meat",tulang:"meat",tetel:"meat",rusuk:"meat",cincang:"meat",udang:"prawn",sotong:"prawn",ketam:"prawn"};
+const steps=d=>[...d.st,d.cold?LAST.cold:LAST[KIND[mainOf(d)]]||LAST.def];
+const algOf=d=>[...new Set([...Object.keys(d.ing).flatMap(k=>ING[k].al||[]),...d.pan.flatMap(p=>PAN[p[0]].al||[])])];
+const allowed=d=>!algOf(d).some(a=>S.alg.includes(a));
+const pool=()=>DISH.filter(allowed);
+const inGroup=g=>GL[g].map(dish).filter(allowed);
+const groups=()=>GR.filter(g=>inGroup(g[0]).length);
+const gName=k=>{const g=GR.find(x=>x[0]===k);return T(g[1],g[2])};
+const desc=d=>T(d.bm||"",d.en);
+
+/* ===== 3. DATES ===== */
+const MB=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"],
+ ME=["January","February","March","April","May","June","July","August","September","October","November","December"],
+ DB=["Ahad","Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu"],DE=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+ SB=["Ahd","Isn","Sel","Rab","Kha","Jum","Sab"];
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const dt=k=>{const[a,b,c]=k.split("-").map(Number);return new Date(a,b-1,c)};
+const add=(k,n)=>{const d=dt(k);d.setDate(d.getDate()+n);return key(d)};
+const today=()=>key(new Date());
+const maxDay=()=>{const n=new Date(),d=new Date(n.getFullYear(),n.getMonth()+3,1),last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(n.getDate(),last));return key(d)};
+const mName=m=>(S.lang==="en"?ME:MB)[m],dName=i=>(S.lang==="en"?DE:DB)[i];
+const longDate=k=>{const d=dt(k);return dName(d.getDay())+", "+d.getDate()+" "+mName(d.getMonth())};
+
+/* ===== 4. STATE ===== */
+const SK="masakapa_v1";
+function clean(o){
+ o=o&&typeof o==="object"?o:{};const num=(v,a,b,d)=>Number.isFinite(v)?Math.min(b,Math.max(a,Math.round(v))):d,isK=k=>/^\d{4}-\d\d-\d\d$/.test(k);
+ const s={lang:o.lang==="en"?"en":"bm",setup:!!o.setup,pax:num(o.pax,1,11,2),budget:num(o.budget,50,1300,250),
+  freq:["twice","week","month"].includes(o.freq)?o.freq:"week",alg:Array.isArray(o.alg)?o.alg.filter(a=>ALG[a]):[],
+  phone:/^[89]\d{7}$/.test(o.phone)?o.phone:"",plan:{},cooked:{},fav:Array.isArray(o.fav)?[...new Set(o.fav)].filter(i=>dish(i)):[],prices:{},have:{},need:{},shop:isK(o.shop)?o.shop:"",cook:null,timer:null};
+ for(const[k,p]of Object.entries(o.plan||{}))if(isK(k)&&p&&(dish(p.d)||["left","out"].includes(p.k)))s.plan[k]={d:dish(p.d)?p.d:0,k:["left","out"].includes(p.k)?p.k:"",g:num(p.g,0,20,0)};
+ for(const k of Object.keys(o.cooked||{}))if(isK(k))s.cooked[k]=true;
+ for(const[k,p]of Object.entries(o.prices||{}))if(ING[k]&&p&&p.p>0&&p.p<=500&&isK(p.on))s.prices[k]={p:+p.p,on:p.on};
+ for(const[k,v]of Object.entries(o.have||{}))if(ING[k]&&v>0)s.have[k]=+v;
+ for(const k of Object.keys(o.need||{}))if(PAN[k])s.need[k]=true;
+ if(o.cook&&isK(o.cook.date)&&dish(o.cook.d))s.cook={date:o.cook.date,d:o.cook.d,step:num(o.cook.step,-1,20,-1),got:Array.isArray(o.cook.got)?o.cook.got.map(String):[]};
+ if(o.timer&&Number.isFinite(o.timer.end))s.timer={end:o.timer.end};
+ return s}
+function load(){try{return clean(JSON.parse(localStorage.getItem(SK)))}catch(e){return clean({})}}
+let S=load(),saveOk=true;
+function save(){try{localStorage.setItem(SK,JSON.stringify(S));saveOk=true}catch(e){saveOk=false}}
+const T=(a,b)=>S.lang==="en"?b:a;
+const nm=x=>T(x.bm,x.en);
+
+/* ===== 5. MONEY AND AMOUNTS ===== */
+const price=k=>S.prices[k]?S.prices[k].p:(ING[k].p||0);
+const paxOn=p=>S.pax+(p.g||0);
+function dayCost(p){let c=0;const miss=new Set();if(p&&p.d&&!p.k)for(const[k,a]of Object.entries(dish(p.d).ing)){const q=a*paxOn(p)/2;if(price(k))c+=q*price(k)/ING[k].base;else miss.add(k)}
+ return{c,miss,part:[...miss].some(k=>ING[k].main)}}
+function rangeCost(keys){let c=0,n=0,part=false;const miss=new Set();for(const k of keys){const p=S.plan[k];if(!p)continue;n++;const r=dayCost(p);c+=r.c;r.miss.forEach(x=>miss.add(x));part=part||r.part}return{c,n,miss,part}}
+const monthKeys=(y,m)=>Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>key(new Date(y,m,i+1)));
+const up=c=>"$"+Math.ceil(c-1e-9);
+const costText=p=>{const r=dayCost(p);return r.part?"$?":up(r.c)};
+const half=n=>{n=Math.max(.5,Math.round(n*2)/2);const w=Math.floor(n),h=n-w;return h?(w?w+" ½":"½"):String(w)};
+const cups=n=>{const h=half(n);return h+T(" cawan",(h==="½"||h==="1")?" cup":" cups")};
+function qty(k,a){const x=ING[k];if(x.u==="n")return Math.ceil(a)+T(" biji","");if(x.pc){const n=Math.max(1,Math.ceil(a/x.pc-1e-9));return n+(x.clove?T(" ulas",n>1?" cloves":" clove"):k==="serai"?T(" batang",n>1?" stalks":" stalk"):T(" biji",""))}
+ const r=Math.ceil(a/10-1e-9)*10;return r>=1000?(Math.ceil(r/100-1e-9)/10)+(x.u==="ml"?" L":" kg"):r+" "+x.u}
+const panQty=(p,n)=>p[2]==="taste"?T("secukup rasa","to taste"):half(p[1]*n/2)+(p[2]==="tsp"?T(" sudu teh"," tsp"):T(" sudu besar"," tbsp"));
+const per=k=>{const x=ING[k];return x.u==="n"?k==="telur"?T("10 biji","10 eggs"):x.base+T(" biji",x.base>1?" pieces":" piece"):x.base>=1000?x.base/1000+" kg":x.base+" "+x.u};
+const refMonth=r=>{const[y,m]=r.split("-").map(Number);return mName(m-1).slice(0,3)+" "+y};
+const plannedName=p=>!p?T("Belum ada lauk","No dish yet"):p.k==="left"?T("Makan lebihan","Eat leftovers"):p.k==="out"?T("Makan luar","Eat out"):dish(p.d).n;
+
+/* Fills empty days at random. Avoids the same dish within 3 days, spreads dishes, and stays near the budget when it can. */
+function fill(from,to){
+ const list=pool().filter(d=>!d.no);if(!list.length)return 0;let n=0;const memo=new Map(),mainAt=k=>{const p=S.plan[k];return p&&p.d&&!p.k?mainOf(dish(p.d))||"telur":""};
+ const known=list.map(d=>dayCost({d:d.id,k:"",g:0})).filter(r=>!r.part).map(r=>r.c),guess=Math.max(0,...known);
+ const est=d=>{if(!memo.has(d.id)){const r=dayCost({d:d.id,k:"",g:0});memo.set(d.id,r.part?Math.max(guess,r.c):r.c)}return memo.get(d.id)};
+ for(let k=from;k<=to;k=add(k,1)){if(S.plan[k])continue;
+  const near=[-3,-2,-1,1,2,3].map(j=>S.plan[add(k,j)]).filter(p=>p&&p.d&&!p.k).map(p=>p.d);
+  let c=list.filter(d=>!near.includes(d.id));if(!c.length)c=list.filter(d=>d.id!==(S.plan[add(k,-1)]||{}).d);if(!c.length)c=list;
+  const d0=dt(k),mk=monthKeys(d0.getFullYear(),d0.getMonth()),empty=mk.filter(x=>x>=k&&!S.plan[x]).length;
+  const used=mk.reduce((t,x)=>{const p=S.plan[x];return t+(p&&p.d&&!p.k?Math.max(dayCost(p).c,est(dish(p.d))*(dayCost(p).part?1:0)):0)},0),aim=(S.budget-used)/Math.max(1,empty);
+  const fit=c.filter(d=>est(d)<=aim);
+  if(fit.length){const cnt=d=>{let t=0;for(let j=-14;j<=14;j++){const p=S.plan[add(k,j)];if(p&&p.d===d.id&&!p.k)t++}return t};
+   const y1=[mainAt(add(k,-1)),mainAt(add(k,1))],y2=[mainAt(add(k,-2)),mainAt(add(k,2))],sc=new Map(fit.map(d=>{const m=mainOf(d)||"telur";return[d.id,cnt(d)*10+(y1.includes(m)?5:0)+(y2.includes(m)?2:0)+Math.random()*3]}));fit.sort((a,b)=>sc.get(a.id)-sc.get(b.id));c=fit}
+  else{c.sort((a,b)=>est(a)-est(b));c=[c[Math.floor(Math.random()*Math.min(4,c.length))]]}
+  S.plan[k]={d:c[0].id,k:"",g:0};n++}
+ return n}
+/* Picks new random dishes for every day not yet cooked. Keeps guests, leftovers and eating out. */
+function shuffle(days){const t=today(),to=[add(t,days-1),maxDay()].sort()[0],old={};let n=0;
+ for(let k=t;k<=to;k=add(k,1)){const p=S.plan[k];if(S.cooked[k]||p&&p.k)continue;old[k]=p||{d:0,g:0};delete S.plan[k];n++}
+ fill(t,to);for(const k in old){for(let i=0;i<6&&S.plan[k]&&S.plan[k].d===old[k].d;i++){delete S.plan[k];fill(k,k)}if(S.plan[k])S.plan[k].g=old[k].g||0}
+ return n}
+function purge(){let n=0;for(const k of Object.keys(S.plan)){const p=S.plan[k];if(k>=today()&&!S.cooked[k]&&p.d&&!allowed(dish(p.d))){if(p.k){p.d=0;continue}const g=p.g;delete S.plan[k];fill(k,k);if(S.plan[k])S.plan[k].g=g;n++}}
+ if(S.cook&&!allowed(dish(S.cook.d)))S.cook=null;return n}
+
+/* ===== 6. SHOPPING ===== */
+const LEN={twice:4,week:7,month:30};
+function shopRange(){const t=today();if(!S.shop||S.shop>t||add(S.shop,LEN[S.freq]-1)<t){S.shop=t;S.have={};S.need={};save()}return Array.from({length:LEN[S.freq]},(_,i)=>add(S.shop,i)).filter(k=>k<=maxDay())}
+function shopItems(){const a={},pan=new Set(),keys=shopRange();for(const k of keys){const p=S.plan[k];if(!p||!p.d||p.k)continue;const d=dish(p.d);for(const[i,q]of Object.entries(d.ing))a[i]=(a[i]||0)+q*paxOn(p)/2;d.pan.forEach(x=>pan.add(x[0]))}
+ return{keys,empty:keys.filter(k=>!S.plan[k]).length,pan:Object.keys(PAN).filter(k=>pan.has(k)),items:Object.keys(ING).filter(k=>a[k]).map(k=>({k,q:a[k],have:(S.have[k]||0)>=a[k]*.99,c:price(k)?a[k]*price(k)/ING[k].base:null}))}}
+function shopMsg(){const s=shopItems(),buy=s.items.filter(i=>!i.have),need=s.pan.filter(k=>S.need[k]),c=buy.reduce((t,i)=>t+(i.c||0),0);
+ if(!buy.length&&!need.length)return"";
+ return T("Tolong belikan:","Please help me buy:")+"\n\n"+buy.map(i=>"• "+nm(ING[i.k])+", "+qty(i.k,i.q)).concat(need.map(k=>"• "+nm(PAN[k]))).join("\n")+"\n\n"+T("Lebih kurang ","About ")+up(c)+(buy.some(i=>i.c===null)||need.length?T(" (belum termasuk barang tanpa harga)"," (some items have no price yet)"):"")+"\n"+T("Terima kasih!","Thank you!")}
+
+/* ===== 7. PICTURES ===== */
+function food(d){const[t,,k,f,e]=d.art;let s='<ellipse cx="100" cy="66" rx="92" ry="50" fill="#D9D2C7"/><ellipse cx="100" cy="60" rx="92" ry="50" fill="#FFF"/>';
+ const blob=(a,c,o)=>a.map(p=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="${p[2]}" ry="${p[3]}" fill="${c}" stroke="${o}" stroke-width="3"/>`).join("");
+ s+=`<ellipse cx="100" cy="60" rx="68" ry="35" fill="${k}"/>`;
+ if(t==="fish")s+=`<path d="M52 60Q84 30 126 56L152 40Q146 60 152 80L126 64Q84 90 52 60Z" fill="${f}" stroke="${e}" stroke-width="3"/><path d="M84 48q8 12 0 24M100 47q8 13 0 26" stroke="${e}" stroke-width="3" fill="none"/><circle cx="66" cy="57" r="3" fill="#22301D"/>`;
+ else if(t==="rice")s+=d.id===4?`<path d="M44 62Q50 26 84 28Q112 30 114 62Q80 80 44 62Z" fill="#FFF3CF" stroke="#D9BE7A" stroke-width="3"/>`+blob([[134,50,22,12],[132,66,24,12]],f,e):`<path d="M42 62Q52 24 100 24Q148 24 158 62Q100 92 42 62Z" fill="#DDAA55" stroke="#A9731F" stroke-width="3"/>`+(d.ing.telur?`<ellipse cx="104" cy="46" rx="30" ry="15" fill="#FFF"/><circle cx="104" cy="45" r="9" fill="#F0A61E"/>`:"")+(d.art[5]&&mainOf(d)?blob([[70,60,15,9],[134,62,15,9]],...d.art[5]):"");
+ else if(t==="noodle")s+=`<path d="M46 58q14-16 28 0t28 0t28 0t24 0M50 70q14-14 28 0t28 0t28 0M58 46q12-12 24 0t24 0t24 0" stroke="${f}" stroke-width="7" fill="none" stroke-linecap="round"/>`+(d.ing.telur?`<ellipse cx="124" cy="56" rx="17" ry="12" fill="#FFF"/><circle cx="124" cy="56" r="7" fill="#F2B632"/>`:"")+(d.art[5]&&mainOf(d)?blob([[74,58,15,9],[96,74,15,9]],...d.art[5]):"");
+ else s+=blob([[76,58,21,14],[122,58,21,14],[100,74,22,13],[99,46,22,14]],f,e);
+ return s+'<path d="M70 74q10-12 20 0q-10 8-20 0Z" fill="#3F7A32"/><path d="M118 78q8-6 14 0" stroke="#D62828" stroke-width="5" fill="none" stroke-linecap="round"/>'}
+const plate=d=>`<svg width="100%" viewBox="0 0 200 120" aria-hidden="true">${food(d)}</svg>`;
+const hero=(d,h)=>`<svg width="100%" viewBox="0 0 300 192" aria-hidden="true" style="max-height:176px;display:block"><circle cx="150" cy="96" r="92" fill="${d.id%2?"#F18C8E":"#568EA6"}"/><path d="M22 40Q14 78 40 98" stroke="#E5482F" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M22 40q-2-12 6-18" stroke="#8CC46A" stroke-width="5" fill="none" stroke-linecap="round"/>${h?"":`<path d="M250 40Q262 8 288 18Q284 46 250 40Z" fill="#7DB35F"/><path d="M250 40L280 22" stroke="#3F7A32" stroke-width="2"/>`}<path d="M30 160Q30 138 44 128Q58 138 58 160Q44 172 30 160Z" fill="#D58BB8" stroke="#A4568A" stroke-width="2"/><path d="M44 128V164" stroke="#A4568A" stroke-width="2"/><path d="M248 162q4-18 20-14q18-6 20 10q-4 14-20 10q-14 6-20-6Z" fill="#EBCB8B" stroke="#B98F48" stroke-width="2"/><g transform="translate(34 36) scale(1.16)">${food(d)}</g></svg>`;
+function scene(k){const ch=(y,c)=>[[82,y],[118,y],[100,y+13]].map(a=>`<ellipse cx="${a[0]}" cy="${a[1]}" rx="20" ry="12" fill="${c}" stroke="#B86A28" stroke-width="3"/>`).join("");
+ let s='<circle cx="100" cy="66" r="62" fill="#F18C8E"/>';
+ if(k==="bowl")s+='<path d="M36 62H164Q158 116 100 116Q42 116 36 62Z" fill="#FFF"/><ellipse cx="100" cy="62" rx="64" ry="20" fill="#E7E2D3"/>'+ch(56,"#F0B84A");
+ else if(k==="rice")s+='<path d="M36 62H164Q158 116 100 116Q42 116 36 62Z" fill="#568EA6"/><path d="M36 62Q50 22 100 22Q150 22 164 62Q100 84 36 62Z" fill="#FFF"/><path d="M70 52l8 4M94 40l8 4M120 50l8 4M100 60l8 4" stroke="#CFC7B4" stroke-width="4" stroke-linecap="round"/>';
+ else if(k==="plate")s+='<ellipse cx="100" cy="72" rx="88" ry="42" fill="#FFF"/><ellipse cx="100" cy="72" rx="64" ry="28" fill="#C93A1E"/>'+ch(66,"#E39A4C");
+ else{const r=k==="red";s+=`<rect x="152" y="66" width="46" height="12" rx="6" fill="#7A4A2B"/><path d="M34 66H166L154 104H46Z" fill="#6B7178"/><ellipse cx="100" cy="66" rx="66" ry="22" fill="#8B9299"/><ellipse cx="100" cy="66" rx="54" ry="16" fill="${r?"#C93A1E":"#EBCB6B"}"/>`;
+  if(k==="pan")s+=ch(60,"#E39A4C");if(k==="onion")s+='<path d="M70 64q8-8 16 0M94 72q8-8 16 0M116 62q8-8 16 0M92 58q8-8 16 0" stroke="#A4568A" stroke-width="5" fill="none"/>';
+  if(k==="pot")s+='<path d="M34 64Q100 14 166 64Z" fill="#AEB6BC"/><circle cx="100" cy="34" r="8" fill="#22301D"/>';
+  s+='<path d="M80 128q-8-12 2-20q10 8 2 20ZM100 128q-8-12 2-20q10 8 2 20ZM120 128q-8-12 2-20q10 8 2 20Z" fill="#E5482F"/>'}
+ return`<svg width="100%" height="160" viewBox="0 0 200 132" aria-hidden="true">${s}</svg>`}
+const ICO={today:[36,'<path d="M9 11h18a9 9 0 0 1-18 0ZM14 7.5q-2-2 0-4M18 7.5q-2-2 0-4M22 7.5q-2-2 0-4"/><path d="M1.2 3v4.5a2.3 2.3 0 0 0 4.6 0V3M3.5 3v18"/><ellipse cx="32.5" cy="6.8" rx="2.4" ry="3.8"/><path d="M32.5 10.6V21"/>'],shop:[24,'<path d="M3 4h2l2.5 11h10L20 7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/>'],month:[24,'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h1M12 14h1M16 14h.5M8 17.5h1M12 17.5h1"/>']};
+const icon=k=>`<svg width="${ICO[k][0]*1.75}" height="42" viewBox="0 0 ${ICO[k][0]} 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k][1]}</svg>`;
+
+/* ===== 8. SCREENS ===== */
+let R={v:S.setup?"today":"setup",step:0},undo=null,alarm=null;
+/* What is being looked for: day, food type, extra guests (like the search on a booking site). */
+let Q={k:today(),gs:[],x:0,more:[]}; /* gs: chosen food types, any number. Empty means all. */
+let DR=null,DRmsg="";
+const $=i=>document.getElementById(i);
+const btn=(a,label,o={})=>`<button type="button" data-a="${a}"${o.v!==undefined?` data-v="${o.v}"`:""}${o.c?` class="${o.c}"`:""}${o.p!==undefined?` aria-pressed="${!!o.p}"`:""}${o.x||""}>${label}</button>`;
+const tools=()=>`<div class="bar">${btn("lang",T("English","Melayu"))}</div>`;
+const SVG=(p,w=30)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const HEART='<path d="M12 20.5C5 15.5 3 12 3 8.8A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 9 2.2c0 3.2-2 6.7-9 11.7Z"/>';
+const ham=()=>btn("drawer",SVG('<path d="M4 6h16M4 12h16M4 18h16"/>')+"<span>Menu</span>",{c:"ham",x:' aria-haspopup="dialog"'});
+const head=(t,sub="",pre="",mid="")=>`<div class="top">${S.setup?`<div class="bar">${ham()}${mid}</div>`:tools()}${pre}<h1 tabindex="-1">${t}</h1>${sub}</div>`;
+const bk=(a,v)=>btn(a,"◀ "+T("Kembali","Back"),{v,c:"back"});
+/* Put logo.png in the same folder as this file. Without it, only the name shows. */
+const brand=()=>`<p class="brand"><img src="logo.png" alt="" onerror="this.remove()"><span>Chez Qayyum</span></p>`;
+const mast=t=>`<div class="mast">${brand()}${t?`<p>${t}</p>`:""}</div>`;
+const people=n=>n+" "+T("orang",n>1?"people":"person");
+const shortDate=k=>{const d=dt(k);return k===today()?T("Hari ini","Today"):(S.lang==="en"?DE[d.getDay()].slice(0,3):SB[d.getDay()])+", "+d.getDate()+" "+mName(d.getMonth()).slice(0,3)};
+const inG=g=>g==="fav"?S.fav.map(dish).filter(allowed):inGroup(g);
+const catName=g=>g==="fav"?T("Kegemaran","Favourites"):gName(g);
+const costOf=d=>{const c=costText({d:d.id,k:"",g:Q.x});return c==="$?"?T("Harga belum lengkap","Price not complete"):`<b>${c}</b> ${T("untuk","for")} ${people(S.pax+Q.x)}`};
+const pill=()=>btn("find",SVG('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/>',28)+`<span>${T("Nak masak apa?","What to cook?")}<small>${shortDate(Q.k)} · ${people(S.pax+Q.x)}</small></span>`,{c:"pill"});
+const heart=d=>btn("fav",SVG(HEART,38),{v:d.id,c:"hrt",p:S.fav.includes(d.id),x:` aria-label="${T("Simpan sebagai kegemaran","Save as favourite")}: ${d.n}"`});
+const card=d=>{const p=S.plan[Q.k],sel=p&&p.d===d.id&&!p.k;return`<article class="li">${btn("dish",`<span class="ph">${hero(d,1)}${sel?`<span class="bdg">✓ ${T("Dipilih","Chosen")}</span>`:""}</span><span class="tt">${d.n}</span>${desc(d)?`<span class="ds">${desc(d)}</span>`:d.soft?`<span class="ds">${T("Sup, lembut","Soup, soft")}</span>`:""}<span>${costOf(d)}</span>`,{v:d.id,c:"lb"})}${heart(d)}</article>`};
+const typeKeys=()=>[...groups().map(g=>g[0]),"fav"];
+const chosen=()=>typeKeys().filter(g=>Q.gs.includes(g));
+const typeNames=()=>chosen().length?chosen().map(catName).join(", "):T("Semua jenis","All types");
+const countDishes=()=>chosen().length?new Set(chosen().flatMap(g=>inG(g).map(d=>d.id))).size:pool().length;
+function listing(){const gs=chosen(),all=!gs.length,show=all?typeKeys().slice(0,-1):gs,lim=show.length>1?(all?2:4):1e9;
+ const cat=(g,pic,name,on)=>btn("cat",pic+(on?"✓ ":"")+name,{v:g,c:on?"sel":"",p:on});
+ return`<div class="strip" id="strip">${cat("all",'<svg viewBox="0 0 24 15" aria-hidden="true"><g fill="#568EA6"><circle cx="8.5" cy="4" r="2.8"/><circle cx="15.5" cy="4" r="2.8"/><circle cx="8.5" cy="11" r="2.8"/><circle cx="15.5" cy="11" r="2.8"/></g></svg>',T("Semua","All"),all)}${groups().map(g=>cat(g[0],plate(inGroup(g[0])[0]),catName(g[0]),gs.includes(g[0]))).join("")}${cat("fav",`<svg viewBox="0 0 24 15" aria-hidden="true"><g transform="translate(5 0) scale(.6)" fill="#F18C8E">${HEART}</g></svg>`,catName("fav"),gs.includes("fav"))}</div>
+ ${btn("types",T("Pilih jenis makanan","Choose food types"))}<p class="b" aria-live="polite">${typeNames()}: ${countDishes()} ${T("lauk",countDishes()===1?"dish":"dishes")}</p>
+ ${show.map(g=>{const l=inG(g),n=Q.more.includes(g)?l.length:lim;return`<section data-g="${g}" data-n="${lim}"><h2>${catName(g)}</h2>${l.length?l.slice(0,n).map(card).join(""):`<p class="info">${T("Tekan gambar hati pada lauk untuk simpan di sini.","Tap the heart on a dish to save it here.")}</p>`}${l.length>n?btn("more",T(`Tunjuk semua ${catName(g)} (${l.length})`,`Show all ${catName(g)} (${l.length})`),{v:g}):""}</section>`}).join("")}`}
+/* The tick list of food types. */
+function showTypes(first){const d=$("dlg"),a=document.activeElement,v=!first&&a&&a.dataset?a.dataset.v:null,y=d.scrollTop,row=(k,n,on)=>btn("type",`<span class="bx" aria-hidden="true">✓</span><span class="g">${n}</span>`,{v:k,c:"rw",p:on});
+ const html=`<div class="gs"><h2>${T("Nak makan jenis apa?","What type of food?")}</h2><p>${T("Pilih seberapa banyak yang anda suka.","Choose as many as you like.")}</p><div>${row("all",T("Semua jenis","All types"),!chosen().length)}${typeKeys().map(g=>row(g,catName(g),Q.gs.includes(g))).join("")}</div><div class="end">${btn("typesok",T(`Tunjuk ${countDishes()} lauk`,`Show ${countDishes()} dishes`),{c:"go"})}</div></div>`;
+ if(first)ask(html);else{d.innerHTML=html;d.scrollTop=y;const e=[...d.querySelectorAll("[data-a=type]")].find(x=>x.dataset.v===v);if(e)e.focus({preventScroll:true})}}
+const pickType=v=>{Q.gs=v==="all"?[]:Q.gs.includes(v)?Q.gs.filter(x=>x!==v):[...Q.gs,v]};
+const DICE=()=>SVG('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" stroke-width="3"/>',32);
+const rnd=()=>btn("random",DICE()+`<span>${T("Menu rawak","Random menu")}</span>`,{c:"dice"});
+const monthOff=k=>{const a=dt(today()),b=dt(k);return(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth()};
+function calendar(m0,sel,act,ok){const ks=monthKeys(m0.getFullYear(),m0.getMonth()),b=m0.getDay(),e=(7-(b+ks.length)%7)%7,ar=(v,p,l)=>btn("mon",SVG(p,34),{v,x:` aria-label="${l}"`}),x="<span></span>";
+ return`<div class="calb" id="calb"><div class="calh">${ar(-1,'<path d="M15 5l-7 7 7 7"/>',T("Bulan sebelum","Previous month"))}<p aria-live="polite">${mName(m0.getMonth())}<br>${m0.getFullYear()}</p>${ar(1,'<path d="M9 5l7 7-7 7"/>',T("Bulan depan","Next month"))}</div>
+ <div class="cal wk" aria-hidden="true">${(S.lang==="en"?DE.map(d=>d.slice(0,3)):SB).map(d=>`<b>${d}</b>`).join("")}</div>
+ <div class="cal">${x.repeat(b)}${ks.map(k=>{const p=S.plan[k],c=S.cooked[k],off=!ok(k);return`<button type="button" data-a="${act}" data-v="${k}" class="${[k===sel?"se":p&&!off?"pl":"",k===today()?"td":""].join(" ")}" aria-pressed="${k===sel}" aria-label="${longDate(k)}, ${plannedName(p)}${c?", "+T("sudah masak","cooked"):""}"${off?" disabled":""}>${dt(k).getDate()}<i>${c?"✓":p&&!off?"●":""}</i></button>`}).join("")}${x.repeat(e)}</div></div>
+ <p class="leg"><span><i>●</i> ${T("Ada lauk","Has a dish")}</span><span><i>✓</i> ${T("Sudah masak","Cooked")}</span><span><i class="q"></i> ${T("Hari ini","Today")}</span></p>`}
+const allergyLine=d=>{const al=algOf(d);return al.length?`<p class="b">${T("Mengandungi: ","Contains: ")}${al.map(a=>T(ALG[a][0],ALG[a][1])).join(", ")}</p>`:""};
+const rows=(d,n)=>[...Object.entries(d.ing).map(([k,a])=>[nm(ING[k]),qty(k,a*n/2)]),...d.pan.map(x=>[nm(PAN[x[0]]),panQty(x,n)])];
+/* The menu that slides in from the top left. */
+function drawer(){const row=(k,a,b)=>btn("dr",`<span class="g">${a}<small>${b}</small></span>`,{v:k,c:"rw"}),fr={twice:T("2 kali seminggu","Twice a week"),week:T("Seminggu sekali","Once a week"),month:T("Sebulan sekali","Once a month")};
+ const msg=DRmsg?`<p class="ok" role="status">${DRmsg}</p>`:"";
+ if(DR!=="list")return`<div class="in">${btn("dr","◀ "+T("Kembali","Back"),{v:"list"})}${B[DR]()}${msg}<div class="end">${btn(DR==="phone"?"savephone":"dr",T("Okay","Done"),{v:"list",c:"go"})}</div></div>`;
+ return`<div class="in">${brand()}${msg}${row("pax",T("Berapa orang","How many people"),people(S.pax))}${row("budget",T("Bajet sebulan","Monthly budget"),"$"+S.budget)}${row("alg",T("Alahan","Allergies"),S.alg.length?S.alg.map(a=>T(ALG[a][0],ALG[a][1])).join(", "):T("Tiada","None"))}${row("freq",T("Berapa kerap beli barang","How often to shop"),fr[S.freq])}${row("phone",T("Nombor WhatsApp","WhatsApp number"),S.phone?S.phone.slice(0,4)+" "+S.phone.slice(4):T("Belum ada","Not set"))}
+ ${btn("lang",T("English","Melayu"))}
+ <h2>${T("Data dalam telefon ini","Data on this phone")}</h2>${btn("backup",T("Simpan","Save"))}<label class="file">${T("Pulihkan","Restore")}<input type="file" id="rest" accept=".json,application/json"></label>${btn("reset",T("Padam","Delete"))}
+ <div class="end">${btn("closedr",T("Okay","Done"),{c:"go"})}</div></div>`}
+function showDrawer(){const d=$("dlg"),a=document.activeElement,f=d.open&&a&&a.dataset?[a.dataset.a,a.dataset.v]:null,y=d.scrollTop;d.className="drawer";d.innerHTML=drawer();if(!d.open)d.showModal();d.scrollTop=f?y:0;if(f){const e=[...d.querySelectorAll("[data-a]")].find(x=>x.dataset.a===f[0]&&x.dataset.v===f[1]);if(e)e.focus({preventScroll:true})}}
+const back=(to,label)=>btn("go","◀ "+(label||T("Kembali","Back")),{v:to});
+const stepper=(m,p,val)=>`<div class="st">${btn(m[0],"−",{v:m[1],x:` aria-label="${T("Kurang","Less")}"`})}<p aria-live="polite">${val}</p>${btn(p[0],"+",{v:p[1],x:` aria-label="${T("Tambah","More")}"`})}</div>`;
+const missNote=m=>m.size?T(`Belum termasuk ${m.size} barang tanpa harga`,`Not counting ${m.size} item${m.size>1?"s":""} without a price`):"";
+function budgetBox(y,m){const r=rangeCost(monthKeys(y,m)),d=S.budget-Math.ceil(r.c-1e-9);
+ return`<div class="${d<0?"bad":r.part?"info":"ok"}"><p>${d<0?T(`! Lebih bajet $${-d}`,`! Over budget by $${-d}`):T(`Baki ${mName(m)}: $${d}`,`Left for ${mName(m)}: $${d}`)}</p><p style="font-weight:400">${T(`${up(r.c)} dirancang daripada $${S.budget}`,`${up(r.c)} planned out of $${S.budget}`)}</p>${r.miss.size?`<p style="font-weight:400">${missNote(r.miss)}</p>`:""}</div>`}
+const B={
+ pax:()=>`<h2>${T("Masak untuk berapa orang?","Cooking for how many?")}</h2>${stepper(["pax",-1],["pax",1],S.pax+T(" orang",S.pax>1?" people":" person"))}`,
+ budget:()=>`<h2>${T("Bajet barang dapur sebulan","Monthly grocery budget")}</h2>${stepper(["bud",-50],["bud",50],"$"+S.budget)}<p class="c">${T("Lebih kurang","About")} $${Math.floor(S.budget/30)} ${T("sehari","a day")}</p>`,
+ freq:()=>`<h2>${T("Berapa kerap beli barang?","How often do you shop?")}</h2>${[["twice",T("2 kali seminggu","Twice a week")],["week",T("Seminggu sekali","Once a week")],["month",T("Sebulan sekali","Once a month")]].map(f=>btn("freq",f[1],{v:f[0],c:S.freq===f[0]?"on":"",p:S.freq===f[0]})).join("")}`,
+ alg:()=>`<h2>${T("Ada alahan makanan?","Any food allergies?")}</h2><p>${T("Tekan yang tidak boleh dimakan. Kalau tiada, biarkan kosong.","Tap what cannot be eaten. If none, leave it empty.")}</p>${Object.entries(ALG).map(([k,v])=>btn("alg",`<span class="bx" aria-hidden="true">✓</span><span class="g">${T(v[0],v[1])}</span>`,{v:k,c:"rw",p:S.alg.includes(k)})).join("")}<p class="info">${T("Sentiasa baca label pada sos, rempah dan mee.","Always read the label on sauces, spices and noodles.")}</p>`,
+ phone:()=>`<h2><label for="ph">${T("Nombor WhatsApp keluarga","Family WhatsApp number")}</label></h2><p>${T("8 nombor. Boleh dibiarkan kosong.","8 digits. You can leave it empty.")}</p><input id="ph" type="tel" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="9123 4567" value="${S.phone?S.phone.slice(0,4)+" "+S.phone.slice(4):""}" aria-describedby="phe"><p id="phe" class="b" style="color:var(--wine)" aria-live="polite"></p>`
+};
+const SETUP=["lang","pax","budget","freq","alg","phone"];
+function dayPanel(k,cal){const p=S.plan[k],past=k<today(),ck=S.cooked[k],r=p?dayCost(p):null;
+ let h=`<p class="l c">${plannedName(p)}</p>`;
+ if(p)h+=`<p class="c b">${p.k?"$0":r.part?T("Harga belum lengkap","Price not complete"):T("Lebih kurang ","About ")+up(r.c)}, ${paxOn(p)} ${T("orang",paxOn(p)>1?"people":"person")}</p>`;
+ if(ck)h+=`<p class="ok">✓ ${T("Sudah masak","Cooked")}</p>`;
+ if(past||ck)return h;
+ h+=btn("change",p&&p.d&&!p.k?T("Tukar lauk","Change dish"):T("Pilih lauk","Choose dish"),{v:k,c:"go"});
+ if(p&&p.d&&!p.k)h+=`<p class="c b">${T("Tetamu datang?","Any guests?")}</p>${stepper(["guest",k+"|-1"],["guest",k+"|1"],"+"+p.g)}`;
+ h+=`<div class="two">${btn("kind",T("Makan lebihan","Eat leftovers"),{v:k+"|left",c:p&&p.k==="left"?"on":"",p:!!(p&&p.k==="left")})}${btn("kind",T("Makan luar","Eat out"),{v:k+"|out",c:p&&p.k==="out"?"on":"",p:!!(p&&p.k==="out")})}</div>`;
+ if(p&&cal&&k!==today())h+=btn("clear",T("Kosongkan hari ini","Clear this day"),{v:k});
+ return h}
+const V={
+ setup(){const s=SETUP[R.step],n=R.step+1;
+  const body=s==="lang"?`<h2 class="c">Pilih bahasa / Choose language</h2>${btn("setlang","Bahasa Melayu",{v:"bm",c:S.lang==="bm"?"on":"",p:S.lang==="bm"})}${btn("setlang","English",{v:"en",c:S.lang==="en"?"on":"",p:S.lang==="en"})}`:B[s]();
+  return`<div class="top">${R.step?tools():""}${mast("")}<h1 tabindex="-1">${R.step?T("Persediaan","Set up"):"Selamat datang"}</h1><p>${n} / ${SETUP.length}</p><div class="dots" aria-hidden="true">${SETUP.map((_,i)=>`<i class="${i<n?"f":""}"></i>`).join("")}</div></div><div class="bd">${body}<div class="nx">${R.step?btn("prev",T("Kembali","Back"),{c:"bk"}):btn("go","Menu",{v:"menu"})}${btn("next",n===SETUP.length?T("Okay","Finish"):T("Seterusnya","Next"),{c:"nxt"})}</div></div>`},
+ today(){const k=today(),p=S.plan[k],d=p&&p.d&&!p.k?dish(p.d):null,ck=S.cooked[k],n=new Date(),r=p?dayCost(p):null,mid=d&&S.cook&&S.cook.date===k&&S.cook.d===d.id&&S.cook.step>=0;
+  return`<div class="top">${brand()}<div class="bar">${ham()}${pill()}</div></div><div class="bd"><section class="now1"><p>${longDate(k)}</p>${d?`<div class="ph">${hero(d)}</div>`:""}<h1 tabindex="-1">${plannedName(p)}</h1>
+  ${d?`<p>${r.part?T("Harga belum lengkap","Price not complete"):`<b>${up(r.c)}</b> ${T("untuk","for")} ${people(paxOn(p))}`}</p>`:p&&p.k==="left"?`<p>${T("Panaskan sampai betul-betul panas sebelum makan.","Heat until steaming hot before eating.")}</p>`:p?"":`<p class="info">${T("Tiada lauk yang sesuai dengan alahan.","No dish fits the allergies chosen.")}</p>`}
+  ${ck?`<p class="ok">✓ ${T("Sudah masak hari ini","Cooked today")}</p><div class="two">${btn("uncook",T("Belum masak lagi","Not cooked yet"))}${btn("cook",T("Tengok resipi","See recipe"))}</div>`:`<div class="two">${d?btn("cook",mid?T("Sambung masak","Carry on"):T("Masak","Cook"),{c:"go"}):""}${btn("change",d?T("Tukar lauk","Change dish"):T("Pilih lauk","Choose dish"),{v:k})}</div>`}${rnd()}</section>
+  ${budgetBox(n.getFullYear(),n.getMonth())}<h2>${T("Pilih lauk untuk ","Choose a dish for ")}${Q.k===k?T("hari ini","today"):longDate(Q.k)}</h2>${listing()}</div>`},
+ list(){return`<div class="top"><div class="bar">${ham()}${pill()}</div><h1 tabindex="-1">${T("Lauk untuk ","Dishes for ")}${Q.k===today()?T("hari ini","today"):longDate(Q.k)}</h1></div><div class="bd">${listing()}</div>`},
+ find(){const n=new Date(),m0=new Date(n.getFullYear(),n.getMonth()+(R.m||0),1);
+  return head(R.id?T("Tukar hari dan orang","Change day and people"):T("Cari lauk","Find a dish"),"","",bk("findback"))+`<div class="bd">${R.id?"":`<div class="card"><h2>${T("Makan apa?","What?")}</h2>${btn("types",typeNames()+" ▾")}</div>`}
+  <div class="card"><h2>${T("Hari apa?","When?")}</h2><p class="b">${longDate(Q.k)}</p>${calendar(m0,Q.k,"fsel",k=>k>=today()&&k<=maxDay()&&!S.cooked[k])}</div>
+  <div class="card"><h2>${T("Berapa orang?","Who?")}</h2><p>${T("Tambah kalau ada tetamu.","Add more if guests are coming.")}</p>${stepper(["fx",-1],["fx",1],people(S.pax+Q.x))}</div></div>
+  <div class="book"><div><p><b>${shortDate(Q.k)}</b><br>${people(S.pax+Q.x)}</p>${btn("fgo",R.id?T("Okay","Done"):T("Cari","Search"),{c:"go"})}</div></div>`},
+ confirm(){const d=dish(R.id);if(!allowed(d)){R.v="dish";return V.dish()}const p={d:d.id,k:"",g:Q.x},n=S.pax+Q.x,r=dayCost(p),old=S.plan[Q.k],t=dt(Q.k),left=S.budget-Math.ceil(rangeCost(monthKeys(t.getFullYear(),t.getMonth())).c-(old?dayCost(old).c:0)+r.c-1e-9);
+  return head(T("Sahkan pilihan","Confirm your choice"),"","",bk("dishagain",d.id))+`<div class="bd"><div class="card"><div style="display:flex;gap:14px;align-items:center"><span class="ph" style="width:120px;flex:none;margin:0;padding:8px">${plate(d)}</span><p class="l" style="min-width:0;overflow-wrap:anywhere">${d.n}</p></div></div>
+  <div class="sec"><h2>${T("Hari","Day")}</h2><p>${longDate(Q.k)}</p>${old&&(old.d!==d.id||old.k)?`<p class="info">${T("Menggantikan: ","Replaces: ")}${plannedName(old)}</p>`:""}<h2>${T("Orang","People")}</h2><p>${people(n)}</p>${btn("editday",T("Tukar hari atau orang","Change day or people"))}</div>
+  <div class="sec"><h2>${T("Butiran harga","Price details")}</h2><ul class="ls">${Object.entries(d.ing).map(([k,a])=>`<li><span>${nm(ING[k])}, ${qty(k,a*n/2)}</span><span>${price(k)?"$"+(a*n/2*price(k)/ING[k].base).toFixed(2):T("Tiada harga","No price")}</span></li>`).join("")}<li><span class="l">${T("Jumlah lebih kurang","Total, about")}</span><span class="l">${up(r.c)}</span></li></ul>${r.miss.size?`<p class="info">${missNote(r.miss)}</p>`:""}
+  <p class="${left<0?"bad":"ok"}">${left<0?T(`! Lebih bajet ${mName(t.getMonth())} $${-left}`,`! Over the ${mName(t.getMonth())} budget by $${-left}`):T(`Baki bajet ${mName(t.getMonth())} selepas ini: $${left}`,`${mName(t.getMonth())} budget left after this: $${left}`)}</p></div></div>
+  <div class="book"><div><p><b class="l">${r.part?"$?":up(r.c)}</b><br>${shortDate(Q.k)}</p>${btn("pick",T("Sahkan","Confirm"),{v:d.id,c:"go"})}</div></div>`},
+ cook(){const c=S.cook,d=dish(c.d),p=S.plan[c.date]||{g:0},n=paxOn(p),st=steps(d);
+  if(c.step<0){const rows=[...Object.entries(d.ing).map(([k,a])=>[k,nm(ING[k]),qty(k,a*n/2)]),...d.pan.map(x=>[x[0],nm(PAN[x[0]]),panQty(x,n)])],al=algOf(d);
+   return head(T("Sediakan bahan","Get these ready"),`<p>${d.n}, ${n} ${T("orang",n>1?"people":"person")}</p>`)+`<div class="bd"><p class="info">${T("Resipi ini belum diuji. Rasa dan ubah ikut kebiasaan.","This recipe has not been tested yet. Taste and adjust as you go.")}${GR.find(g=>g[0]===d.g)[3]==="a"?T(" Pilih sos dan bahan yang ada tanda halal."," Choose sauces and ingredients marked halal."):""}</p>${al.length?`<p class="b">${T("Mengandungi: ","Contains: ")}${al.map(a=>T(ALG[a][0],ALG[a][1])).join(", ")}</p>`:""}${rows.map(r=>btn("got",`<span class="bx" aria-hidden="true">✓</span><span class="g">${r[1]}<small>${r[2]}</small></span>`,{v:r[0],c:"rw"+(c.got.includes(r[0])?" dn":""),p:c.got.includes(r[0])})).join("")}${btn("step",T("Mula masak","Start cooking"),{v:0,c:"go"})}${back("today")}</div>`}
+  const i=Math.min(c.step,st.length-1),s=st[i],last=i===st.length-1;
+  return head(T(`Langkah ${i+1} / ${st.length}`,`Step ${i+1} / ${st.length}`),`<div class="dots" aria-hidden="true">${st.map((_,j)=>`<i class="${j<=i?"f":""}"></i>`).join("")}</div><div class="art">${scene(s[2])}</div>`)+`<div class="bd"><p class="step">${stepText(s,n)}</p>${s[3]||S.timer?btn("timer",timerLabel(s[3]),{v:s[3]||0,x:' id="tmr"'}):""}${last?btn("done",T("Sudah masak","Finished cooking"),{c:"go"}):btn("step",T("Seterusnya","Next"),{v:i+1,c:"go"})}${btn("step",i?T("Kembali","Back"):T("Tengok bahan","See ingredients"),{v:i-1})}${btn("go",T("Berhenti dulu","Pause for now"),{v:"today"})}</div>`},
+ shop(){const s=shopItems(),buy=s.items.filter(i=>!i.have),have=s.items.filter(i=>i.have),c=buy.reduce((t,i)=>t+(i.c||0),0),miss=new Set(buy.filter(i=>i.c===null).map(i=>i.k)),a=dt(s.keys[0]),b=dt(s.keys[s.keys.length-1]);
+  const row=i=>btn("have",`<span class="bx" aria-hidden="true">✓</span><span class="g">${nm(ING[i.k])}<small>${qty(i.k,i.q)}</small></span><span>${i.have?"":i.c===null?T("Tiada harga","No price"):"$"+i.c.toFixed(2)}</span>`,{v:i.k,c:"rw"+(i.have?" dn":""),p:i.have});
+  const grp=(t,note,l)=>l.length?`<h2>${t}</h2>${note?`<p>${note}</p>`:""}${l.map(row).join("")}`:"";
+  const g=S.freq==="month"?grp(T("Beli sekarang","Buy now"),T("Ayam, ikan dan daging: simpan beku.","Chicken, fish and beef: keep frozen."),buy.filter(i=>!ING[i.k].wk))+grp(T("Beli segar setiap minggu","Buy fresh every week"),T("Beli sikit-sikit, tidak tahan sebulan.","Buy a little at a time. These do not keep for a month."),buy.filter(i=>ING[i.k].wk)):grp(T("Pasar","Market"),"",buy.filter(i=>ING[i.k].sec!=="shop"))+grp(T("Kedai","Shop"),"",buy.filter(i=>ING[i.k].sec==="shop"));
+  return head(T("Barang Dapur","Grocery List"),`<p>${a.getDate()} ${mName(a.getMonth())} – ${b.getDate()} ${mName(b.getMonth())}</p>`)+`<div class="bd">${s.empty?`<p class="info">${T(`${s.empty} hari belum ada lauk`,`${s.empty} days have no dish yet`)}</p>${btn("fillshop",T("Isi hari kosong","Fill empty days"))}`:""}
+  <div class="card"><div class="cost"><p class="pull">${up(c)}</p><p class="l">${T("Jumlah","Total")}<br><span style="font-weight:400;font-size:1rem">${T("harga anggaran","estimated")}</span></p></div>${miss.size?`<p class="info">${missNote(miss)}</p>`:""}${btn("send",T("Hantar ke keluarga","Send to family"),{c:"go"})}${btn("go",T("Tengok dan tukar harga","See and change prices"),{v:"prices"})}</div>
+  ${g||`<p class="ok">${T("Semua sudah ada","You have everything")}</p>`}${have.length?`<h2>${T("Sudah ada","Already have")}</h2>${have.map(row).join("")}`:""}
+  ${s.pan.length?`<h2>${T("Semak di rumah","Check at home")}</h2><p>${T("Tekan kalau sudah habis. Tidak dikira dalam jumlah.","Tap if it has run out. Not counted in the total.")}</p>${s.pan.map(k=>btn("need",`<span class="bx" aria-hidden="true">✓</span><span class="g">${nm(PAN[k])}${S.need[k]?`<small>${T("Perlu beli","Need to buy")}</small>`:""}</span>`,{v:k,c:"rw",p:!!S.need[k]})).join("")}`:""}
+  ${btn("newlist",T("Mula senarai baru","Start a new list"))}</div>`},
+ prices(){return head(T("Harga barang","Item prices"))+`<div class="bd"><p>${T("Tekan barang untuk masukkan harga yang anda bayar.","Tap an item to enter the price you paid.")}</p>${[[T("Belum ada harga","No price yet"),k=>!price(k)],[T("Sudah ada harga","Has a price"),k=>price(k)]].map(z=>{const ks=Object.keys(ING).filter(z[1]);return ks.length?`<h2>${z[0]}</h2>`+ks.map(k=>{const x=ING[k],o=S.prices[k];return btn("price",`<span class="g">${nm(x)}, ${per(k)}<small>${o?T("Harga sendiri, ","Your price, ")+dt(o.on).getDate()+" "+mName(dt(o.on).getMonth()):x.ss?T("Harga Sheng Siong, 30 Dis 2026","Sheng Siong price, 30 Dec 2026"):x.p?T("Harga anggaran, ","Average price, ")+refMonth(x.ref):T("Belum ada harga","No price yet")}</small></span><span class="l">${price(k)?"$"+price(k).toFixed(2):"?"}</span>`,{v:k,c:"rw"})}).join(""):""}).join("")}<p>${T("Harga Sheng Siong: harga biasa di laman web shengsiong.com.sg pada 30 Disember 2026. Harga boleh berubah.","Sheng Siong prices: normal prices on shengsiong.com.sg on 30 December 2026. Prices may change.")}</p><p>${T("Harga anggaran: purata runcit Jabatan Perangkaan Singapura (SingStat), Ogos dan Oktober 2026.","Average prices: Singapore Department of Statistics (SingStat) retail averages, August and October 2026.")}</p>${back("shop")}</div>`},
+ menu(){if(R.g){const l=inGroup(R.g);return head(gName(R.g),`<p>${l.length} ${T("lauk",l.length>1?"dishes":"dish")}</p>`)+`<div class="bd">${l.map(d=>btn("dish",`<span style="width:84px;flex:none">${plate(d)}</span><span class="g">${d.n}${desc(d)?`<small>${desc(d)}</small>`:d.soft?"<small>Sup, lembut</small>":""}</span>`,{v:d.id,c:"rw"})).join("")}${back("menu",T("Kembali ke Menu","Back to Menu"))}</div>`}
+  const sec=(c,t)=>{const l=groups().filter(g=>g[3]===c);return l.length?`<h2>${t}</h2>${l.map(g=>btn("mg",`<span style="width:84px;flex:none">${plate(inGroup(g[0])[0])}</span><span class="g">${T(g[1],g[2])}<small>${inGroup(g[0]).length} ${T("lauk","dishes")}</small></span>`,{v:g[0],c:"rw"})).join("")}`:""};
+  return head("Menu",`<p>${pool().length} ${T("lauk","dishes")}</p>`)+`<div class="bd">${sec("u","The Usuals")}${sec("a","Asian Fusion")}${back(S.setup?"today":"setup")}</div>`},
+ dish(){const d=dish(R.id),n=S.pax+Q.x,r=dayCost({d:d.id,k:"",g:Q.x}),ex=S.setup;
+  return`<div class="top"><div class="bar">${ex?ham():""}${bk("menuback",d.id)}</div><div class="li" style="margin:0"><div class="ph" style="margin:0">${hero(d,ex)}</div>${ex?heart(d):""}</div><h1 tabindex="-1">${d.n}</h1>${desc(d)?`<p class="deck">${desc(d)}</p>`:""}<p class="fact"><span>${people(n)}</span><span>· ${Object.keys(d.ing).length+d.pan.length} ${T("bahan","ingredients")}</span><span>· ${steps(d).length} ${T("langkah","steps")}</span></p></div>
+  <div class="bd"><div class="sec"><p class="info">${T("Resipi ini belum diuji. Rasa dan ubah ikut kebiasaan.","This recipe has not been tested yet. Taste and adjust as you go.")}${GR.find(g=>g[0]===d.g)[3]==="a"?T(" Pilih sos dan bahan yang ada tanda halal."," Choose sauces and ingredients marked halal."):""}</p>${allergyLine(d)}${ex&&!allowed(d)?`<p class="bad">! ${T("Tidak sesuai dengan alahan yang dipilih. Sila pilih lauk lain.","Not safe for the allergies chosen. Please choose another dish.")}</p>`:""}${r.miss.size?`<p>${missNote(r.miss)}</p>`:""}</div>
+  <div class="sec"><h2>${T("Bahan untuk ","Ingredients for ")}${people(n)}</h2><ul class="ls">${rows(d,n).map(x=>`<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join("")}</ul></div>
+  <div class="sec"><h2>${T("Cara masak","How to cook")}</h2><ol class="ls">${steps(d).map((x,i)=>`<li><b>${i+1}</b><span style="text-align:left;font-weight:400">${stepText(x,n)}</span></li>`).join("")}</ol></div></div>
+  ${ex?`<div class="book"><div><p><b class="l">${r.part?"$?":up(r.c)}</b> ${T("untuk","for")} ${people(n)}<br>${shortDate(Q.k)}</p>${allowed(d)?btn("choose",T("Pilih","Choose"),{v:d.id,c:"go"}):""}</div></div>`:""}`},
+ month(){const t=today(),mx=maxDay(),now=new Date(),m0=new Date(now.getFullYear(),now.getMonth()+(R.m||0),1),y=m0.getFullYear(),m=m0.getMonth(),ks=monthKeys(y,m),ok=k=>k<=mx&&(k>=t||!!S.plan[k]),see=ks.filter(ok),can=ks.filter(k=>k>=t&&k<=mx);
+  if(!see.includes(R.k))R.k=see.includes(t)?t:see[0]||null;const left=can.filter(k=>!S.plan[k]).length;let rows="";
+  if(R.k){const s0=add(R.k,-dt(R.k).getDay()),a=dt(s0),b=dt(add(s0,6));for(let i=0;i<7;i++){const k=add(s0,i),d=dt(k),p=S.plan[k],past=k<t;if(k>mx)break;rows+=btn("day",`<span class="dy">${S.lang==="en"?DE[d.getDay()].slice(0,3):SB[d.getDay()]}<b>${d.getDate()}</b></span><span class="g">${k===t?`<small>${T("Hari ini","Today")}</small>`:""}${past&&!p?"–":plannedName(p)}</span><span>${S.cooked[k]?"✓":p?(p.k?"$0":costText(p)):""}</span>`,{v:k,c:"rw"+(k===t?" now":past?" dn":"")})}
+   rows=`<h2>${T("Minggu","Week of")} ${a.getDate()} ${mName(a.getMonth()).slice(0,3)} – ${b.getDate()} ${mName(b.getMonth()).slice(0,3)}</h2>${rows}`}
+  return`<div class="top"><div class="bar" style="align-items:center">${ham()}<h1 tabindex="-1" style="flex:1">${T("Kalendar","Calendar")}</h1></div></div><div class="bd">${calendar(m0,R.k,"sel",ok)}${rnd()}
+  ${R.k?`<div class="card"><h2>${longDate(R.k)}</h2>${dayPanel(R.k,1)}</div>`:`<p class="info">${T("Tiada lauk dirancang bulan ini","No dishes planned this month")}</p>`}
+  ${left?btn("fillmonth",T(`Isi ${left} hari kosong`,`Fill ${left} empty day${left>1?"s":""}`),{x:` data-f="${can[0]}" data-t="${can[can.length-1]}"`}):""}${budgetBox(y,m)}${rows}</div>`},
+ day(){return head(longDate(R.k))+`<div class="bd"><div class="card">${dayPanel(R.k)}</div>${back("month")}</div>`}
+};
+function stepText(s,n){return T(s[0],s[1]).replace(/\{c([\d.]+)\}/g,(_,x)=>cups(x*n/2))}
+const left=()=>S.timer?Math.max(0,Math.ceil((S.timer.end-Date.now())/1000)):0;
+function timerLabel(m){if(S.timer){const l=left();return T("Tinggal ","Left ")+Math.floor(l/60)+":"+String(l%60).padStart(2,"0")+T(" · Henti"," · Stop")}return T(`Mula jam ${m} minit`,`Start ${m}-minute timer`)}
+function render(nav){
+ document.documentElement.lang=S.lang==="en"?"en":"ms";
+ if(S.setup&&!S.plan[today()]){fill(today(),today());save()}
+ const a=document.activeElement,f=!nav&&a&&a.dataset&&a.dataset.a?[a.dataset.a,a.dataset.v]:null;
+ const s0=$("strip"),sx=s0?s0.scrollLeft:0;$("app").innerHTML=V[R.v]();const sp=$("strip");if(sp)sp.scrollLeft=sx;if(DR)showDrawer();
+ const hide=!S.setup||["setup","cook","dish","find","confirm"].includes(R.v);$("nav").style.display=hide?"none":"";$("msg").classList.toggle("low",hide);
+ const tab={today:"today",cook:"today",list:"today",shop:"shop",prices:"shop",month:"month",day:"month"}[R.v];
+ $("nav").innerHTML=`<div>${[["today",T("Hari Ini","Today")],["shop",T("Barang Dapur","Grocery List")],["month",T("Bulan","Month")]].map(t=>`<button type="button" data-a="go" data-v="${t[0]}" class="${tab===t[0]?"on":""}"${tab===t[0]?' aria-current="page"':""} aria-label="${t[1]}" title="${t[1]}">${icon(t[0])}</button>`).join("")}</div>`;
+ if(nav){window.scrollTo(0,0);const h=document.querySelector("#app h1");if(h)h.focus({preventScroll:true})}
+ else if(f){const e=[...document.querySelectorAll("#app [data-a]")].find(x=>x.dataset.a===f[0]&&x.dataset.v===f[1]);if(e)e.focus({preventScroll:true})}
+ wake()}
+function say(t,u){const m=$("msg");m.innerHTML=t?`<div><p></p>${u?`<button type="button" data-a="undo">${T("Batal","Undo")}</button>`:`<button type="button" data-a="hush">OK</button>`}</div>`:"";if(t)m.querySelector("p").textContent=t+(saveOk?"":T(" (Tidak dapat disimpan)"," (Could not be saved)"))}
+const go=(v,o)=>{say("");if(v==="today"){const k=S.cooked[today()]?add(today(),1):today();Q={...Q,k,x:(S.plan[k]||{}).g||0}}R={step:0,v,...o};render(true)};
+function act(fn,msg){undo=JSON.stringify({plan:S.plan,cooked:S.cooked});fn();save();render();if(msg)say(msg,true)}
+
+/* ===== 9. TIMER, SCREEN ===== */
+let ac=null,wl=null;
+function beep(){try{if(!ac)return;for(let i=0;i<3;i++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.5;o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.35);o.stop(ac.currentTime+i*.35+.22)}}catch(e){}if(navigator.vibrate)navigator.vibrate([400,200,400])}
+function ring(){S.timer=null;save();let n=0;beep();clearInterval(alarm);alarm=setInterval(()=>{if(++n>20)stopRing();else beep()},2000);if(R.v==="cook")render();say(T("Masa sudah cukup! Periksa masakan.","Time is up! Check the food."))}
+function stopRing(){clearInterval(alarm);alarm=null}
+setInterval(()=>{if(!S.timer)return;if(left()<=0)return ring();const e=$("tmr");if(e)e.textContent=timerLabel()},500);
+async function wake(){const want=R.v==="cook"&&S.cook&&S.cook.step>=0;try{if(want&&!wl&&navigator.wakeLock&&!document.hidden){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null})}else if(!want&&wl){await wl.release();wl=null}}catch(e){wl=null}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(lastDay!==today()){lastDay=today();if(S.setup&&R.v!=="setup"&&R.v!=="cook")go("today")}wake()}});
+let lastDay=today();
+
+/* ===== 10. ACTIONS ===== */
+function ask(html){const d=$("dlg");DR=null;d.className="";d.innerHTML=html;d.scrollTop=0;if(!d.open)d.showModal()}
+const close=()=>{DR=null;DRmsg="";$("dlg").close()};
+function readPhone(){const v=$("ph").value.replace(/\D/g,"").replace(/^65(?=\d{8}$)/,"");if(v&&!/^[89]\d{7}$/.test(v)){$("phe").textContent=T("Nombor mesti 8 angka, bermula dengan 8 atau 9.","The number must be 8 digits, starting with 8 or 9.");$("ph").focus();return false}S.phone=v;save();return true}
+const shift=(lo,hi,v)=>Math.min(hi,Math.max(lo,v));
+const A={
+ go:v=>go(v,v==="month"&&R.v==="day"?{m:monthOff(R.k),k:R.k}:{}),lang:()=>{S.lang=S.lang==="en"?"bm":"en";save();say("");render()},setlang:v=>{S.lang=v;save();render()},
+ next(){if(SETUP[R.step]==="phone"){if(!readPhone())return;S.setup=true;S.shop=today();purge();fill(today(),add(today(),Math.max(14,LEN[S.freq])-1));save();return go("today")}go("setup",{step:R.step+1})},
+ prev:()=>go("setup",{step:R.step-1}),
+ pax:v=>{S.pax=shift(1,11,S.pax+ +v);save();render()},bud:v=>{S.budget=shift(50,1300,S.budget+ +v);save();render()},
+ freq:v=>{S.freq=v;S.shop=today();save();render()},
+ alg:v=>{S.alg=S.alg.includes(v)?S.alg.filter(x=>x!==v):[...S.alg,v];const n=S.setup?purge():0;undo=null;DRmsg=DR&&n?T(`${n} lauk ditukar kerana alahan`,`${n} dishes changed because of allergies`):"";if(S.setup&&S.cook&&!allowed(dish(S.cook.d)))S.cook=null;if(R.v==="cook"&&!S.cook)R={v:"today",step:0};save();render()},
+ savephone:()=>{if(!readPhone())return;DR="list";DRmsg=T("Nombor disimpan","Number saved");showDrawer()},
+ drawer:()=>{DR="list";DRmsg="";showDrawer()},dr:v=>{DR=v;DRmsg="";showDrawer();$("dlg").scrollTop=0},closedr:()=>close(),
+ change:v=>{Q={...Q,k:v,x:(S.plan[v]||{}).g||0};go("list")},
+ find:()=>go("find",{from:R.v,m:monthOff(Q.k)}),findback:()=>R.id?go("confirm",{id:R.id,from:R.from}):go(R.from==="today"?"today":"list"),
+ fsel:v=>{Q.k=v;if(!R.id)Q.x=(S.plan[v]||{}).g||0;say("");render()},fx:v=>{Q.x=shift(0,20,Q.x+ +v);render()},fgo:()=>R.id?go("confirm",{id:R.id,from:R.from}):go("list"),
+ editday:()=>go("find",{id:R.id,from:R.from,m:monthOff(Q.k)}),
+ cat:v=>{pickType(v);render()},more:v=>{Q.more=[...Q.more,v];render();const e=document.querySelector(`[data-g="${v}"]`),c=e&&e.querySelectorAll(".lb")[+e.dataset.n];if(c)c.focus({preventScroll:true})},
+ types:()=>showTypes(true),type:v=>{pickType(v);render();showTypes()},
+ typesok:()=>{close();const e=$("strip"),c=e&&e.querySelector(".sel");if(c)e.scrollLeft=c.offsetLeft-e.offsetLeft-18;if(e)window.scrollTo(0,e.getBoundingClientRect().top+window.scrollY-12)},
+ fav:v=>{const i=+v;S.fav=S.fav.includes(i)?S.fav.filter(x=>x!==i):[...S.fav,i];save();render()},
+ choose:v=>go("confirm",{id:+v,from:R.from}),dishagain:v=>go("dish",{id:+v,from:R.from}),
+ pick:v=>{const id=+v,k=Q.k;if(!dish(id)||!allowed(dish(id))||S.cooked[k]||k<today()||k>maxDay())return;R=k===today()?{v:"today",step:0}:{v:"day",k,step:0};act(()=>{S.plan[k]={d:id,k:"",g:Q.x}},dish(id).n+T(" dipilih untuk "," chosen for ")+(k===today()?T("hari ini","today"):shortDate(k)));window.scrollTo(0,0)},
+ guest:v=>{const[k,n]=v.split("|");const p=S.plan[k];p.g=shift(0,20,p.g+ +n);save();render()},
+ kind:v=>{const[k,t]=v.split("|"),p=S.plan[k]||{d:0,k:"",g:0};if(p.k===t&&!p.d)return act(()=>{delete S.plan[k]},T("Sudah ditukar","Changed"));act(()=>{S.plan[k]={...p,k:p.k===t?"":t}},p.k===t?T("Sudah ditukar","Changed"):t==="out"?T("Duit makan luar tidak dikira","Eating-out cost is not counted"):T("Tiada barang perlu dibeli untuk hari itu","No groceries needed for that day"))},
+ clear:v=>act(()=>{delete S.plan[v]},T("Hari dikosongkan","Day cleared")),
+ random:()=>ask(`<div><h2>${T("Menu rawak","Random menu")}</h2><p>${T("Kami pilihkan lauk untuk anda. Untuk berapa lama?","We choose the dishes for you. For how long?")}</p>${[[1,T("Hari ini sahaja","Today only")],[7,T("1 minggu","1 week")],[30,T("1 bulan","1 month")],[99,T("3 bulan","3 months")]].map(x=>btn("shuffle",x[1],{v:x[0]})).join("")}<p class="info">${T("Lauk yang sudah dirancang akan ditukar. Makan luar dan lebihan tidak berubah.","Dishes already planned will change. Eating out and leftovers stay the same.")}</p>${btn("close",T("Kembali","Back"))}</div>`),
+ shuffle:v=>{close();let n=0;act(()=>{n=shuffle(+v)},"");n?say(T(`Menu rawak sedia untuk ${n} hari`,`Random menu ready for ${n} day${n>1?"s":""}`),true):say(T("Tiada hari untuk ditukar","No days to change"));window.scrollTo(0,0)},
+ undo:()=>{if(!undo)return;const o=JSON.parse(undo);undo=null;S.plan=o.plan;S.cooked=o.cooked;purge();save();render();say(T("Sudah dibatalkan","Undone"))},
+ hush:()=>{stopRing();say("")},
+ cook:()=>{const k=today(),p=S.plan[k];if(!S.cook||S.cook.date!==k||S.cook.d!==p.d)S.cook={date:k,d:p.d,step:-1,got:[]};save();go("cook")},
+ got:v=>{const g=S.cook.got;S.cook.got=g.includes(v)?g.filter(x=>x!==v):[...g,v];save();render()},
+ step:v=>{S.cook.step=+v;save();go("cook")},
+ timer:v=>{if(S.timer)S.timer=null;else{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}S.timer={end:Date.now()+v*6e4}}save();render()},
+ done:()=>{const k=S.cook.date;S.cook=null;S.timer=null;stopRing();R={v:"today"};act(()=>{S.cooked[k]=true},T("Bagus! Sudah masak.","Well done! Cooking finished."));window.scrollTo(0,0)},
+ uncook:()=>act(()=>{delete S.cooked[today()]},T("Ditanda belum masak","Marked as not cooked")),
+ have:v=>{const i=shopItems().items.find(x=>x.k===v);if(i.have)delete S.have[v];else S.have[v]=i.q;save();render()},
+ need:v=>{if(S.need[v])delete S.need[v];else S.need[v]=true;save();render()},
+ fillshop:()=>{const k=shopRange();act(()=>fill(k[0]<today()?today():k[0],k[k.length-1]),T("Hari kosong sudah diisi","Empty days filled"))},
+ newlist:()=>ask(`<div><h2>${T("Mula senarai baru dari hari ini?","Start a new list from today?")}</h2><p>${T("Semua tanda akan dikosongkan.","All ticks will be cleared.")}</p>${btn("newyes",T("Ya, mula baru","Yes, start new"),{c:"go"})}${btn("close",T("Tidak","No"))}</div>`),
+ newyes:()=>{close();S.shop=today();S.have={};S.need={};save();go("shop")},
+ send:()=>{const m=shopMsg();if(!m)return say(T("Tiada barang perlu dibeli","Nothing to buy"));window.open("https://wa.me/"+(S.phone?"65"+S.phone:"")+"?text="+encodeURIComponent(m),"_blank","noopener")},
+ price:v=>{const x=ING[v];ask(`<form data-k="${v}" novalidate><h2>${nm(x)}</h2><label for="pr">${T("Harga untuk ","Price for ")}${per(v)} ($)</label><input id="pr" type="text" inputmode="decimal" autocomplete="off" value="${price(v)?price(v).toFixed(2):""}" aria-describedby="pre"><p id="pre" class="b" style="color:var(--wine)" aria-live="polite"></p><button class="go">${T("Simpan harga","Save price")}</button>${S.prices[v]?btn("avg",x.p?T("Guna harga anggaran","Use average price"):T("Buang harga ini","Remove this price"),{v}):""}${btn("close",T("Kembali","Back"))}</form>`);$("pr").select()},
+ avg:v=>{delete S.prices[v];save();close();render()},close:()=>close(),
+ day:v=>go("day",{k:v}),dish:v=>go("dish",{id:+v,g:R.g,from:R.v}),mg:v=>go("menu",{g:v}),
+ menuback:v=>{S.setup?go(R.from==="today"?"today":"list"):go("menu",{g:R.g});const e=document.querySelector(`[data-a=dish][data-v="${v}"]`);if(e){e.scrollIntoView({block:"center"});e.focus({preventScroll:true})}},
+ mon:v=>{const m=(R.m||0)+ +v;const lo=R.v==="month"?-1:0;if(m<lo||m>3)return say(m<lo?T("Tiada bulan sebelum ini","No earlier months"):T("Boleh rancang sampai 3 bulan sahaja","You can plan up to 3 months only"));R.m=m;R.k=null;say("");render()},
+ sel:v=>{R.k=v;say("");render()},
+ fillmonth:(v,e)=>{act(()=>fill(e.dataset.f,e.dataset.t),T("Hari kosong sudah diisi","Empty days filled"))},
+ backup:()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="masak-apa-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);DRmsg=T("Salinan disimpan dalam folder muat turun","Backup saved to the downloads folder");if(DR)showDrawer()},
+ reset:()=>ask(`<div><h2>${T("Padam semua data?","Delete all data?")}</h2><p>${T("Rancangan, harga dan tetapan akan hilang. Tidak boleh dibatalkan.","Plans, prices and settings will be lost. This cannot be undone.")}</p>${btn("close",T("Tidak, simpan","No, keep it"),{c:"go"})}${btn("resetyes",T("Ya, padam semua","Yes, delete all"))}</div>`),
+ resetyes:()=>{close();const l=S.lang;S=clean({lang:l});undo=null;save();go("setup",{step:0})}
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset.v,b)});
+/* Swipe the calendar left or right to change month. */
+let tx=null;
+document.addEventListener("touchstart",e=>{tx=e.target.closest("#calb")?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+document.addEventListener("touchend",e=>{if(!tx)return;const p=e.changedTouches[0],dx=p.clientX-tx[0],dy=p.clientY-tx[1];tx=null;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))A.mon(dx<0?1:-1)},{passive:true});
+$("dlg").addEventListener("close",()=>{DR=null;DRmsg="";$("dlg").className=""});
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg")){const r=$("dlg").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}});
+$("dlg").addEventListener("submit",e=>{e.preventDefault();const k=e.target.dataset.k,v=Number($("pr").value.trim().replace(",",".").replace("$",""));if(!(v>0&&v<=500)){$("pre").textContent=T("Masukkan harga, contohnya 8.50","Enter a price, for example 8.50");return}S.prices[k]={p:Math.round(v*100)/100,on:today()};save();close();render();say(T("Harga disimpan","Price saved"))});
+document.addEventListener("change",async e=>{if(e.target.id!=="rest"||!e.target.files[0])return;const file=e.target.files[0];close();try{const o=JSON.parse(await file.text());if(!o||typeof o!=="object"||!o.plan||!o.setup)throw 0;S=clean(o);S.timer=null;undo=null;purge();save();go("today");say(T("Salinan sudah dibuka","Backup opened"))}catch(x){e.target.value="";say(T("Fail ini bukan salinan yang betul","This file is not a valid backup"))}});
+render(true);
+</script>
+</body>
+</html>
